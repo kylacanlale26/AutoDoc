@@ -75,7 +75,7 @@
 .admin-dashboard-bottom {
     display: grid;
     grid-template-columns: 1.6fr 1fr;
-    gap: 10px;
+    gap: 18px;
     align-items: stretch;
 }
 

@@ -7,6 +7,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterPanel = document.getElementById('documentStatusFilters');
     let activeFilter = 'all';
 
+    if (filterToggle && filterPanel) {
+        filterPanel.hidden = filterToggle.getAttribute('aria-expanded') !== 'true';
+    }
+
     function applyFilters() {
         const query = searchInput?.value.trim().toLowerCase() ?? '';
         let visibleCount = 0;

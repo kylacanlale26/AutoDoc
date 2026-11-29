@@ -45,13 +45,13 @@
                     <input id="adminStudentDocumentSearch" type="text" placeholder="Search Document" aria-label="Search documents">
                 </div>
 
-                <button type="button" class="filter-button" data-filter-toggle aria-expanded="true" aria-controls="documentStatusFilters">
+                <button type="button" class="filter-button" data-filter-toggle aria-expanded="false" aria-controls="documentStatusFilters">
                     <img src="{{ Vite::asset('resources/images/icons/filter-light.svg') }}" data-light-theme-icon="{{ Vite::asset('resources/images/icons/filter-light.svg') }}" data-dark-theme-icon="{{ Vite::asset('resources/images/icons/filter-dark.svg') }}" alt="Filter">
                 </button>
 
             </section>
 
-            <section class="documents-filters" id="documentStatusFilters" data-filter-panel>
+            <section class="documents-filters" id="documentStatusFilters" data-filter-panel hidden>
                 <button type="button" class="filter-chip active" data-status-filter="all" aria-pressed="true">All</button>
                 <button type="button" class="filter-chip" data-status-filter="verified" aria-pressed="false">Verified</button>
                 <button type="button" class="filter-chip" data-status-filter="pending" aria-pressed="false">Pending</button>
