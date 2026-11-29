@@ -27,6 +27,10 @@ video {
     min-width: 0;
 }
 
+#documentStatusFilters[hidden] + .student-documents-list {
+    margin-top: 18px;
+}
+
 @media (max-width: 1024px) {
     :is(.student-layout, .admin-layout, .welcome-page, .student-onboarding-page) h1 {
         font-size: 28px;
@@ -106,6 +110,72 @@ video {
         width: 100%;
         min-width: 0;
         max-width: 100%;
+    }
+
+    .student-upload-layout .sidebar {
+        position: fixed;
+        top: 56px;
+        right: auto;
+        bottom: 0;
+        left: 0;
+        width: min(270px, 84vw);
+        height: calc(100vh - 56px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-right: 3px solid #951f1c;
+        border-bottom: 0;
+        overflow-y: auto;
+    }
+
+    .student-upload-layout .sidebar:not(.is-open) {
+        transform: translateX(-105%);
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .student-upload-layout .sidebar.is-open {
+        display: flex;
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .student-upload-layout .sidebar-nav {
+        flex-direction: column;
+        gap: 10px;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .student-upload-layout .sidebar-link {
+        flex: initial;
+        margin: 0 8px;
+        padding: 12px 12px 12px 8px;
+        border-left: 4px solid transparent;
+        border-bottom: 0;
+        font-size: 14px;
+        white-space: normal;
+    }
+
+    .student-upload-layout .sidebar-link.active {
+        border-left-color: #951f1c;
+        border-bottom-color: transparent;
+    }
+
+    .student-upload-layout .sidebar-user {
+        display: flex;
+    }
+
+    .student-upload-layout .upload-submit-section {
+        grid-row: 5;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .student-upload-layout .upload-submit-section button {
+        width: min(100%, 240px);
     }
 }
 
@@ -373,6 +443,61 @@ video {
         font-size: 13px;
     }
 
+    .student-accounts-container .account-student-name h2,
+    .student-accounts-container .account-student-number,
+    .student-accounts-container .account-student-email,
+    .student-accounts-container .empty-student-accounts {
+        font-size: 12px;
+        line-height: 1.3;
+    }
+
+    .student-accounts-container .student-account-item {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .student-accounts-container .student-account-avatar {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+    }
+
+    .student-layout .notifications-header {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        margin-bottom: 16px;
+    }
+
+    .student-layout .notifications-header h1 {
+        flex: 0 1 auto;
+        font-size: 19px;
+        line-height: 1.1;
+        white-space: nowrap;
+    }
+
+    .student-layout .notifications-header-actions {
+        display: flex;
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+        width: auto;
+        gap: 5px;
+    }
+
+    .student-layout .notifications-header-actions form {
+        margin: 0;
+    }
+
+    .student-layout .notifications-header-actions button {
+        min-height: 31px;
+        padding: 0 7px;
+        font-size: 10px;
+        line-height: 1.1;
+        white-space: nowrap;
+    }
+
     .welcome-page {
         min-height: calc(100vh - 56px);
         margin-top: 56px;
@@ -467,6 +592,10 @@ video {
     }
 
     .sidebar {
+        width: min(260px, 84vw);
+    }
+
+    .student-upload-layout .sidebar {
         width: min(260px, 84vw);
     }
 
@@ -665,5 +794,20 @@ video {
     .admin-dashboard-bottom {
         grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr);
         gap: 18px;
+    }
+}
+
+@media (max-width: 380px) {
+    .student-layout .notifications-header h1 {
+        font-size: 17px;
+    }
+
+    .student-layout .notifications-header-actions {
+        gap: 3px;
+    }
+
+    .student-layout .notifications-header-actions button {
+        padding-inline: 4px;
+        font-size: 9px;
     }
 }
