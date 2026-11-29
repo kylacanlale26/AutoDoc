@@ -27,6 +27,9 @@ RUN mkdir -p bootstrap/cache \
         storage/framework/sessions \
         storage/framework/views \
         storage/logs \
+    && test -s public/build/manifest.json \
+    && test -s public/icons/autodoc-logo.svg \
+    && test -s public/icons/dark-theme-toggle.svg \
     && COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader \
     && chown -R www-data:www-data bootstrap/cache storage
 

@@ -6,6 +6,7 @@
 # Installed locally; dependencies are installed inside the image.
 /vendor
 /node_modules
+/public/hot
 
 # Runtime files and local caches.
 /storage/app/*
