@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="icon" type="image/svg+xml" href="{{ asset('icons/autodoc-logo.svg') }}?v=1">
+    <link rel="icon" type="image/svg+xml" href="{{ Vite::asset('resources/images/icons/autodoc-logo.svg') }}?v=1">
     <title>@yield('title', 'AutoDoc')</title>
     @vite([
     'resources/css/app.css',
@@ -22,9 +22,9 @@
     <div class="autodoc-loading-mark" aria-hidden="true">
         <img
             id="loadingLogo"
-            src="{{ asset('icons/autodoc-logo.svg') }}"
-            data-light-logo="{{ asset('icons/autodoc-logo.svg') }}"
-            data-dark-logo="{{ asset('icons/autodoc-logo-darkmode.svg') }}"
+            src="{{ Vite::asset('resources/images/icons/autodoc-logo.svg') }}"
+            data-light-logo="{{ Vite::asset('resources/images/icons/autodoc-logo.svg') }}"
+            data-dark-logo="{{ Vite::asset('resources/images/icons/autodoc-logo-darkmode.svg') }}"
             alt=""
         >
     </div>
@@ -37,9 +37,9 @@
     <a class="app" href="{{ auth()->check() ? (strtolower((string) auth()->user()->account_role) === 'admin' ? route('admin.dashboard') : route('student.dashboard')) : route('welcome') }}" aria-label="AutoDoc dashboard">
         <img
             id="appLogo"
-            src="{{ asset('icons/autodoc-logo.svg') }}"
-            data-light-logo="{{ asset('icons/autodoc-logo.svg') }}"
-            data-dark-logo="{{ asset('icons/autodoc-logo-darkmode.svg') }}"
+            src="{{ Vite::asset('resources/images/icons/autodoc-logo.svg') }}"
+            data-light-logo="{{ Vite::asset('resources/images/icons/autodoc-logo.svg') }}"
+            data-dark-logo="{{ Vite::asset('resources/images/icons/autodoc-logo-darkmode.svg') }}"
             alt="AUTODOC Logo"
         >
         <span class="auto">AUTO</span><span class="doc">DOC</span>
@@ -47,9 +47,9 @@
 
     <div class="theme">
         <button id="themeToggle" class="theme-icon" type="button" aria-label="Switch to dark mode" aria-pressed="false"
-                data-light-icon="{{ asset('icons/dark-theme-toggle.svg') }}"
-                data-dark-icon="{{ asset('icons/light-theme-toggle.svg') }}">
-            <img id="themeIcon" src="{{ asset('icons/dark-theme-toggle.svg') }}" alt="Toggle Theme">
+                data-light-icon="{{ Vite::asset('resources/images/icons/dark-theme-toggle.svg') }}"
+                data-dark-icon="{{ Vite::asset('resources/images/icons/light-theme-toggle.svg') }}">
+            <img id="themeIcon" src="{{ Vite::asset('resources/images/icons/dark-theme-toggle.svg') }}" alt="Toggle Theme">
         </button>
     </div>
 </header>

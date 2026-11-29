@@ -49,7 +49,7 @@
                 aria-expanded="false"
                 aria-controls="profileLogoutMenu"
             >
-                <img src="{{ asset('icons/profile.svg') }}" alt="" class="sidebar-profile-icon" id="profileToggle">
+                <img src="{{ Vite::asset('resources/images/icons/profile.svg') }}" alt="" class="sidebar-profile-icon" id="profileToggle">
             </button>
 
             <div class="sidebar-logout-menu" id="profileLogoutMenu" hidden>

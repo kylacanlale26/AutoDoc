@@ -18,7 +18,6 @@ RUN apt-get update \
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 WORKDIR /var/www/html
 COPY . .
-COPY public/icons/ ./public/icons/
 COPY --from=frontend /app/public/build ./public/build
 COPY docker/ports.conf /etc/apache2/ports.conf
 COPY docker/apache-vhost.conf /etc/apache2/sites-available/000-default.conf
@@ -29,9 +28,8 @@ RUN mkdir -p bootstrap/cache \
         storage/framework/views \
         storage/logs \
     && test -s public/build/manifest.json \
-    && test -s public/icons/autodoc-logo.svg \
-    && test -s public/icons/dark-theme-toggle.svg \
-    && chmod -R a+rX public/icons \
+    && grep -q '"resources/images/icons/autodoc-logo.svg"' public/build/manifest.json \
+    && grep -q '"resources/images/icons/dark-theme-toggle.svg"' public/build/manifest.json \
     && COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader \
     && chown -R www-data:www-data bootstrap/cache storage
 

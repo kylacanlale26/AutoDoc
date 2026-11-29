@@ -8,6 +8,7 @@ use App\Models\Document;
 use App\Models\DocumentType;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Throwable;
@@ -88,7 +89,7 @@ class StudentProfileController extends Controller
         $user = Auth::user();
         $profilePictureUrl = $user->profile_picture_path
             ? Storage::disk('s3')->temporaryUrl($user->profile_picture_path, now()->addMinutes(30))
-            : asset('icons/profile_placeholder.svg');
+            : Vite::asset('resources/images/icons/profile_placeholder.svg');
 
         $currentDocuments = Document::query()
             ->where('user_id', $user->id)

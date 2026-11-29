@@ -29,12 +29,12 @@
             <section class="submission-search-section">
 
                 <div class="submission-search">
-                    <img src="{{ asset('icons/search-light.svg') }}" data-light-theme-icon="{{ asset('icons/search-light.svg') }}" data-dark-theme-icon="{{ asset('icons/search-dark.svg') }}" alt="Search">
+                    <img src="{{ Vite::asset('resources/images/icons/search-light.svg') }}" data-light-theme-icon="{{ Vite::asset('resources/images/icons/search-light.svg') }}" data-dark-theme-icon="{{ Vite::asset('resources/images/icons/search-dark.svg') }}" alt="Search">
                     <input id="submissionSearch" type="search" placeholder="Search student or file" aria-label="Search submissions">
                 </div>
 
                 <button type="button" class="filter-button" data-filter-toggle aria-expanded="false" aria-controls="submissionFilters">
-                    <img src="{{ asset('icons/filter-light.svg') }}" data-light-theme-icon="{{ asset('icons/filter-light.svg') }}" data-dark-theme-icon="{{ asset('icons/filter-dark.svg') }}" alt="Filter">
+                    <img src="{{ Vite::asset('resources/images/icons/filter-light.svg') }}" data-light-theme-icon="{{ Vite::asset('resources/images/icons/filter-light.svg') }}" data-dark-theme-icon="{{ Vite::asset('resources/images/icons/filter-dark.svg') }}" alt="Filter">
                 </button>
 
             </section>

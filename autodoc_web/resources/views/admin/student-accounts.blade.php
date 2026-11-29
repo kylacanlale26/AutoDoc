@@ -29,12 +29,12 @@
             <section class="student-search-section">
 
                 <div class="student-search">
-                    <img src="{{ asset('icons/search-light.svg') }}" data-light-theme-icon="{{ asset('icons/search-light.svg') }}" data-dark-theme-icon="{{ asset('icons/search-dark.svg') }}" alt="Search">
+                    <img src="{{ Vite::asset('resources/images/icons/search-light.svg') }}" data-light-theme-icon="{{ Vite::asset('resources/images/icons/search-light.svg') }}" data-dark-theme-icon="{{ Vite::asset('resources/images/icons/search-dark.svg') }}" alt="Search">
                     <input id="studentAccountSearch" type="search" placeholder="Search student" aria-label="Search student name, number, or email">
                 </div>
 
                 <button type="button" class="filter-button" data-filter-toggle aria-expanded="false" aria-controls="accountCourseFilterPanel">
-                    <img src="{{ asset('icons/filter-light.svg') }}" data-light-theme-icon="{{ asset('icons/filter-light.svg') }}" data-dark-theme-icon="{{ asset('icons/filter-dark.svg') }}" alt="Filter">
+                    <img src="{{ Vite::asset('resources/images/icons/filter-light.svg') }}" data-light-theme-icon="{{ Vite::asset('resources/images/icons/filter-light.svg') }}" data-dark-theme-icon="{{ Vite::asset('resources/images/icons/filter-dark.svg') }}" alt="Filter">
                 </button>
 
             </section>
@@ -63,7 +63,7 @@
                     >
 
                         <div class="account-student-name">
-                            <img class="student-account-avatar" src="{{ $student->profile_picture_url ?? asset('icons/profile_placeholder.svg') }}" alt="">
+                            <img class="student-account-avatar" src="{{ $student->profile_picture_url ?? Vite::asset('resources/images/icons/profile_placeholder.svg') }}" alt="">
                             <h2>{{ $studentName !== '' ? $studentName : '—' }}</h2>
                         </div>
 

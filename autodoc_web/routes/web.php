@@ -14,10 +14,11 @@ use App\Models\UploadSetting;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Vite;
 
 $withStudentProfileUrls = static function ($students) {
     return $students->each(static function (User $student): void {
-        $url = asset('icons/profile_placeholder.svg');
+        $url = Vite::asset('resources/images/icons/profile_placeholder.svg');
         if ($student->profile_picture_path) {
             try {
                 $url = Storage::disk('s3')->temporaryUrl($student->profile_picture_path, now()->addMinutes(30));

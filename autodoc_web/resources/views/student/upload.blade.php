@@ -86,7 +86,7 @@
                             @endforeach
                         </select>
 
-                        <img src="{{ asset('icons/drop-down-light.svg') }}" alt="">
+                        <img src="{{ Vite::asset('resources/images/icons/drop-down-light.svg') }}" alt="">
                     
                     </div>
 
@@ -96,7 +96,7 @@
 
                     <div class="upload-dropzone">
 
-                        <img src="{{ asset('icons/upload-red-light.svg') }}" alt="Upload" class="upload-icon">
+                        <img src="{{ Vite::asset('resources/images/icons/upload-red-light.svg') }}" alt="Upload" class="upload-icon">
 
                         <h2>Drag and drop your files here</h2>
 

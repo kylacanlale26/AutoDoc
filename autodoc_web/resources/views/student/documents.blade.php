@@ -28,12 +28,12 @@
             <section class="documents-search-section">
 
                 <div class="documents-search">
-                    <img src="{{ asset('icons/search-light.svg') }}" data-light-theme-icon="{{ asset('icons/search-light.svg') }}" data-dark-theme-icon="{{ asset('icons/search-dark.svg') }}" alt="Search">
+                    <img src="{{ Vite::asset('resources/images/icons/search-light.svg') }}" data-light-theme-icon="{{ Vite::asset('resources/images/icons/search-light.svg') }}" data-dark-theme-icon="{{ Vite::asset('resources/images/icons/search-dark.svg') }}" alt="Search">
                     <input id="documentSearch" type="text" placeholder="Search Document">
                 </div>
 
                 <button type="button" class="filter-button" data-filter-toggle aria-expanded="false" aria-controls="studentDocumentFilters">
-                    <img src="{{ asset('icons/filter-light.svg') }}" data-light-theme-icon="{{ asset('icons/filter-light.svg') }}" data-dark-theme-icon="{{ asset('icons/filter-dark.svg') }}" alt="Filter">
+                    <img src="{{ Vite::asset('resources/images/icons/filter-light.svg') }}" data-light-theme-icon="{{ Vite::asset('resources/images/icons/filter-light.svg') }}" data-dark-theme-icon="{{ Vite::asset('resources/images/icons/filter-dark.svg') }}" alt="Filter">
                 </button>
 
             </section>
@@ -87,9 +87,9 @@
                                     aria-controls="document-actions-menu-{{ $uploads->id }}"
                                 >
                                     <img
-                                        src="{{ asset('icons/more-light.svg') }}"
-                                        data-light-icon="{{ asset('icons/more-light.svg') }}"
-                                        data-dark-icon="{{ asset('icons/more-dark.svg') }}"
+                                        src="{{ Vite::asset('resources/images/icons/more-light.svg') }}"
+                                        data-light-icon="{{ Vite::asset('resources/images/icons/more-light.svg') }}"
+                                        data-dark-icon="{{ Vite::asset('resources/images/icons/more-dark.svg') }}"
                                         alt=""
                                     >
                                 </button>
