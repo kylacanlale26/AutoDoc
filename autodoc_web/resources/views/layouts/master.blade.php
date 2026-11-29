@@ -14,6 +14,7 @@
 
     @stack('styles')
     @vite('resources/css/dark-theme.css')
+    @vite('resources/css/responsive.css')
 
 </head>
 <body>

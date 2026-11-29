@@ -1,0 +1,425 @@
+/* Shared responsive layout rules for every Laravel view. Loaded after page CSS. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img,
+iframe,
+video {
+    max-width: 100%;
+}
+
+.student-layout,
+.admin-layout {
+    min-width: 0;
+}
+
+.student-main-content,
+.admin-main-content {
+    min-width: 0;
+}
+
+@media (max-width: 1024px) {
+    .document-summary,
+    .admin-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .account-profile {
+        grid-template-columns: minmax(160px, 240px) minmax(0, 1fr);
+    }
+
+    .account-document-lists,
+    .student-accounts-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-dashboard-bottom {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .review-content {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .top-header {
+        height: 56px;
+        min-height: 56px;
+        padding-inline: 12px;
+    }
+
+    .app {
+        min-width: 0;
+        gap: 5px;
+    }
+
+    .app img {
+        width: 34px;
+        height: 34px;
+    }
+
+    .app .auto,
+    .app .doc {
+        font-size: 23px;
+    }
+
+    .student-layout,
+    .admin-layout {
+        display: flex;
+        flex-direction: column;
+        padding-top: 56px;
+        min-height: 100vh;
+    }
+
+    .sidebar {
+        position: relative;
+        z-index: 5;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        flex: 0 0 auto;
+        display: block;
+        padding: 6px 8px;
+        border-right: 0;
+        border-bottom: 2px solid #951f1c;
+    }
+
+    .sidebar-nav {
+        display: flex;
+        flex-direction: row;
+        gap: 4px;
+        width: 100%;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .sidebar-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .sidebar-link {
+        flex: 0 0 auto;
+        min-height: 42px;
+        margin: 0;
+        padding: 9px 12px;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+        white-space: nowrap;
+        font-size: 14px;
+    }
+
+    .sidebar-link:hover,
+    .sidebar-link.active {
+        border-left-color: transparent;
+        border-bottom-color: #951f1c;
+    }
+
+    .sidebar-user {
+        display: none;
+    }
+
+    .student-main-content,
+    .admin-main-content {
+        width: 100%;
+        height: auto;
+        min-height: calc(100vh - 105px);
+        flex: 1 0 auto;
+        overflow: visible;
+    }
+
+    .dashboard-container,
+    .admin-dashboard-container,
+    .account-container,
+    .documents-container,
+    .notifications-container,
+    .upload-container,
+    .document-detail-container,
+    .student-accounts-container,
+    .student-documents-container,
+    .student-docs-container,
+    .submissions-container,
+    .verification-container,
+    .settings-container,
+    .review-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 16px;
+    }
+
+    .review-content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .document-review-panel,
+    .verification-review-panel {
+        min-width: 0;
+    }
+
+    .review-document-iframe,
+    .document-preview-placeholder {
+        max-width: 100%;
+    }
+
+    .student-accounts-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .welcome-page {
+        min-height: 100vh;
+        align-items: flex-start;
+        padding: 18px 12px;
+    }
+
+    .welcome-container {
+        width: 100%;
+        max-width: 620px;
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .welcome-intro,
+    .welcome-login {
+        min-width: 0;
+        padding: 24px 20px;
+    }
+
+    .welcome-divider {
+        height: 2px;
+        margin: 0 20px;
+    }
+
+    .student-onboarding-card {
+        width: min(100% - 24px, 560px);
+        margin: 12px auto;
+        padding: 22px 18px;
+    }
+}
+
+@media (max-width: 560px) {
+    .top-header {
+        padding-inline: 9px;
+    }
+
+    .app img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .app .auto,
+    .app .doc {
+        font-size: 20px;
+    }
+
+    .theme-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .sidebar {
+        padding-inline: 5px;
+    }
+
+    .sidebar-link {
+        min-height: 40px;
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .dashboard-container,
+    .admin-dashboard-container,
+    .account-container,
+    .documents-container,
+    .notifications-container,
+    .upload-container,
+    .document-detail-container,
+    .student-accounts-container,
+    .student-documents-container,
+    .student-docs-container,
+    .submissions-container,
+    .verification-container,
+    .settings-container,
+    .review-container {
+        padding: 13px 11px;
+    }
+
+    .dashboard-header h1,
+    .admin-dashboard-header h1,
+    .account-header h1,
+    .documents-header h1,
+    .notifications-header h1,
+    .upload-header h1,
+    .student-accounts-header h1,
+    .student-documents-header h1,
+    .student-docs-header h1,
+    .submissions-header h1,
+    .verification-header h1,
+    .review-header h1,
+    .settings-header h1 {
+        font-size: clamp(23px, 7vw, 30px);
+        line-height: 1.2;
+    }
+
+    .document-summary,
+    .admin-summary,
+    .account-document-lists,
+    .account-profile,
+    .account-details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .account-profile-identity {
+        justify-self: center;
+        width: 100%;
+    }
+
+    .account-detail-item {
+        min-width: 0;
+    }
+
+    .account-document-list {
+        min-height: 0;
+    }
+
+    .documents-search-section,
+    .submission-search-section,
+    .student-search-section,
+    .student-docs-search-section,
+    .notifications-header,
+    .student-accounts-header,
+    .student-documents-header,
+    .student-docs-header,
+    .submissions-header,
+    .verification-header,
+    .review-header,
+    .settings-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .documents-search,
+    .submission-search,
+    .student-search {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .documents-search input,
+    .submission-search input,
+    .student-search input {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .filter-button,
+    .student-course-filter select,
+    .account-course-filter select {
+        max-width: 100%;
+    }
+
+    .documents-filters,
+    .documents-filters:not([hidden]) {
+        flex-wrap: wrap;
+    }
+
+    .document-item,
+    .student-document-item,
+    .student-submission-item,
+    .review-submission-item,
+    .notification-item {
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .document-info,
+    .student-document-details,
+    .submission-details,
+    .review-submission-details,
+    .notification-content {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .document-status,
+    .student-document-status,
+    .submission-status,
+    .review-submission-status {
+        max-width: 100%;
+    }
+
+    .document-detail-header,
+    .upload-header,
+    .student-docs-header {
+        align-items: flex-start;
+    }
+
+    .document-detail-download,
+    .upload-submit-section button,
+    .review-actions button,
+    .save-settings-button {
+        width: 100%;
+    }
+
+    .review-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .document-preview-placeholder,
+    .review-document-iframe,
+    .document-detail-preview iframe {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .notifications-header-actions,
+    .add-document-type,
+    .document-type-edit-form,
+    .upload-submit-section,
+    .student-course-filter,
+    .account-course-filter {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .add-document-type input,
+    .document-type-edit-form input,
+    .upload-rule-input,
+    .student-course-filter select,
+    .account-course-filter select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .document-types-list,
+    .quick-actions-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .welcome-intro,
+    .welcome-login {
+        padding: 20px 15px;
+    }
+
+    .login-content {
+        width: 100%;
+    }
+
+    .microsoft-button {
+        width: 100%;
+    }
+}
