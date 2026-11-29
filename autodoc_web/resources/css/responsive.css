@@ -464,6 +464,7 @@ video {
 
     .student-layout .notifications-header {
         display: flex;
+        flex-direction: row;
         flex-wrap: nowrap;
         align-items: center;
         justify-content: space-between;
@@ -794,6 +795,44 @@ video {
     .admin-dashboard-bottom {
         grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr);
         gap: 18px;
+    }
+}
+
+@media (max-width: 640px) {
+    .student-layout .notifications-header {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+    }
+
+    .student-layout .notifications-header h1 {
+        flex: 0 0 auto;
+        font-size: clamp(16px, 3.4vw, 20px);
+        white-space: nowrap;
+    }
+
+    .student-layout .notifications-header-actions {
+        display: flex;
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+        width: auto;
+        gap: 4px;
+    }
+
+    .student-layout .notifications-header-actions form {
+        flex: 0 0 auto;
+        margin: 0;
+    }
+
+    .student-layout .notifications-header-actions button {
+        min-height: 30px;
+        padding-inline: 5px;
+        font-size: 10px;
+        line-height: 1.1;
+        white-space: nowrap;
     }
 }
 
