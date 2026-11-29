@@ -127,8 +127,6 @@ export interface LedgerEntry {
   fileSizeBytes: number;
   documentType: string;
   containsHandwriting: boolean;
-  containsSignatures?: boolean;
-  signatureCount?: number;
   overallStatus: VerificationVerdict;
   confidenceScore: number;
   durationMs: number;
