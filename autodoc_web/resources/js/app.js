@@ -113,6 +113,6 @@ if (sidebarButton && appSidebar) {
     });
 
     window.addEventListener('resize', () => {
-        if (window.innerWidth > 760) closeSidebar();
+        if (window.innerWidth > 1024) closeSidebar();
     });
 }

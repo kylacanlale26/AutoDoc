@@ -51,7 +51,7 @@ video {
     }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1024px) {
     .top-header {
         height: 56px;
         min-height: 56px;
@@ -193,9 +193,10 @@ video {
     }
 
     .welcome-page {
-        min-height: 100vh;
-        align-items: flex-start;
+        min-height: calc(100vh - 56px);
+        margin-top: 56px;
         padding: 18px 12px;
+        align-items: center;
     }
 
     .welcome-container {
@@ -203,12 +204,31 @@ video {
         max-width: 620px;
         min-height: 0;
         grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 2px auto;
+        align-self: center;
+    }
+
+    .welcome-login {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .welcome-divider {
+        grid-column: 1;
+        grid-row: 2;
     }
 
     .welcome-intro,
     .welcome-login {
         min-width: 0;
         padding: 24px 20px;
+    }
+
+    .welcome-intro {
+        grid-column: 1;
+        grid-row: 3;
+        align-items: center;
+        text-align: center;
     }
 
     .welcome-divider {
@@ -220,6 +240,34 @@ video {
         width: min(100% - 24px, 560px);
         margin: 12px auto;
         padding: 22px 18px;
+    }
+
+    .document-summary,
+    .admin-summary {
+        gap: 10px;
+    }
+
+    .summary-card {
+        min-height: 112px;
+        padding: 9px 12px;
+    }
+
+    .summary-card h2 {
+        font-size: 23px;
+    }
+
+    .summary-card span,
+    .admin-summary-card span {
+        font-size: 13px;
+    }
+
+    .admin-summary-card {
+        min-height: 88px;
+        padding: 9px 12px;
+    }
+
+    .admin-summary-card h2 {
+        font-size: 29px;
     }
 }
 
