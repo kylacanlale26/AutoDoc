@@ -66,7 +66,7 @@
 
                         <div class="student-document-details">
                             <h2>{{ $document->document_name }}</h2>
-                            <p class="student-document-date">{{ $document->created_at->format('M d, Y') }}</p>
+                            <p class="student-document-date">{{ $document->created_at->timezone('Asia/Manila')->format('M d, Y') }}</p>
                             <p class="student-document-status {{ strtolower(str_replace([' ', '_'], '-', $document->status)) }}">{{ str_replace('_', ' ', ucfirst($document->status)) }}</p>
                         </div>
 

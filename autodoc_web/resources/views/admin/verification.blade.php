@@ -32,7 +32,7 @@
                             <h2>{{ $document->student->name ?? 'Unknown student' }}</h2>
                             <h3>{{ $document->document_name }}</h3>
                             <p class="review-submission-status">{{ $document->status }}</p>
-                            <time class="review-submission-date" datetime="{{ $document->created_at->toIso8601String() }}">{{ $document->created_at->format('M d, Y · g:i A') }}</time>
+                            <time class="review-submission-date" datetime="{{ $document->created_at->timezone('Asia/Manila')->toIso8601String() }}">{{ $document->created_at->timezone('Asia/Manila')->format('M d, Y · g:i A') }}</time>
                         </div>
 
                         <span class="review-submission-action" aria-hidden="true">Review&nbsp;›</span>
