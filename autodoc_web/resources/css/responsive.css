@@ -208,6 +208,36 @@ video {
 }
 
 @media (max-width: 560px) {
+    .welcome-page {
+        min-height: calc(100vh - 56px);
+        margin-top: 56px;
+        padding: 18px 12px;
+        align-items: center;
+    }
+
+    .welcome-container {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 2px auto;
+        align-self: center;
+    }
+
+    .welcome-login {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .welcome-divider {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .welcome-intro {
+        grid-column: 1;
+        grid-row: 3;
+        align-items: center;
+        text-align: center;
+    }
+
     .top-header {
         padding-inline: 9px;
     }
