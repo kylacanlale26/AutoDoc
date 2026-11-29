@@ -23,6 +23,8 @@
         <div class="student-docs-container">
 
             <section class="student-docs-header">
+                <a class="back-to-student-list" href="{{ route('admin.student-documents') }}">← Back to Student Documents</a>
+
                 <div class="student-docs-heading-group">
                     <h1>Student Documents</h1>
                     <div class="student-docs-profile">
@@ -34,7 +36,6 @@
                         </div>
                     </div>
                 </div>
-                <a class="back-to-student-list" href="{{ route('admin.student-documents') }}">← Back to Student Documents</a>
             </section>
 
             <section class="submission-search-section">

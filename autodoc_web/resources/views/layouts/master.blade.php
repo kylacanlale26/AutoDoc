@@ -6,14 +6,6 @@
 
     <link rel="icon" type="image/svg+xml" href="{{ asset('icons/autodoc-logo.svg') }}?v=1">
     <title>@yield('title', 'AutoDoc')</title>
-    <script>
-        try {
-            document.documentElement.dataset.theme = localStorage.getItem('autodoc-theme') === 'dark' ? 'dark' : 'light';
-        } catch (_) {
-            document.documentElement.dataset.theme = 'light';
-        }
-    </script>
-
     @vite([
     'resources/css/app.css',
     'resources/css/layouts/master.css',
@@ -39,6 +31,7 @@
     <span class="autodoc-loading-label">Loading AutoDoc</span>
 </div>
     
+@unless (request()->routeIs('student.profile.complete'))
 <!-- header -->
 <header class="top-header">
     <a class="app" href="{{ auth()->check() ? (strtolower((string) auth()->user()->account_role) === 'admin' ? route('admin.dashboard') : route('student.dashboard')) : route('welcome') }}" aria-label="AutoDoc dashboard">
@@ -60,6 +53,7 @@
         </button>
     </div>
 </header>
+@endunless
 
 <div>
 

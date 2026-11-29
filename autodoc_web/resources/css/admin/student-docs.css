@@ -24,9 +24,9 @@
 /* Page Header */
 .student-docs-header {
     display: flex;
+    flex-direction: column;
     align-items: flex-start;
-    justify-content: space-between;
-    gap: 18px;
+    gap: 8px;
     margin-bottom: 13px;
 }
 
@@ -53,16 +53,15 @@
     display: inline-flex;
     align-items: center;
     flex: 0 0 auto;
-    margin-top: 3px;
-    padding: 9px 13px;
-    border: 1px solid #951f1c;
-    border-radius: 9px;
+    margin-top: 0;
+    padding: 0;
+    border: 0;
     color: #951f1c;
+    font-size: 14px;
     text-decoration: none;
-    transition: background-color .18s ease, color .18s ease;
 }
 .back-to-student-list:hover,
-.back-to-student-list:focus-visible { background: #fbe9e9; outline: none; }
+.back-to-student-list:focus-visible { text-decoration: underline; outline: none; }
 .student-docs-profile { display: flex; align-items: center; gap: 12px; margin: 8px 0 0; }
 .student-docs-profile img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
 .student-docs-profile p { margin: 0; }
@@ -70,8 +69,7 @@
 [data-filter-panel][hidden] { display: none; }
 
 @media (max-width: 640px) {
-    .student-docs-header { flex-direction: column; }
-    .back-to-student-list { align-self: flex-end; margin-top: 0; }
+    .back-to-student-list { align-self: flex-start; }
 }
 
 

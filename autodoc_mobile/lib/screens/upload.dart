@@ -212,6 +212,7 @@ class _UploadState extends State<Upload> {
                         ),
                       DropdownButtonFormField<String>(
                         initialValue: _selectedCategory,
+                        isExpanded: true,
                         decoration: InputDecoration(
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),

@@ -8,6 +8,10 @@
     ])
 @endpush
 
+@push('scripts')
+    @vite('resources/js/admin/review.js')
+@endpush
+
 @section('content')
 
 <div class="admin-layout">
@@ -86,31 +90,18 @@
                         $signatures = $extraction['signatures'] ?? [];
                     @endphp
 
-                    <section class="document-analysis-panel" aria-labelledby="document-analysis-title">
+                    <section
+                        class="document-analysis-panel"
+                        aria-labelledby="document-analysis-title"
+                        data-analysis-document="{{ $document->id }}"
+                        data-analysis-status="{{ $analysis?->status ?? 'none' }}"
+                    >
                         <h2 id="document-analysis-title">Document analysis</h2>
                         @if ($analysis)
                             <p class="analysis-status">Analysis: {{ str_replace('_', ' ', ucfirst($analysis->status)) }}</p>
 
                             @if ($analysis->status === 'processing')
                                 <p>AI analysis is still running. This page will check again automatically.</p>
-                                @push('scripts')
-                                    <script>
-                                        (() => {
-                                            const key = 'autodoc-analysis-polls-{{ $document->id }}';
-                                            const attempts = Number(sessionStorage.getItem(key) || 0);
-                                            if (attempts < 24) {
-                                                sessionStorage.setItem(key, String(attempts + 1));
-                                                window.setTimeout(() => window.location.reload(), 5000);
-                                            } else {
-                                                sessionStorage.removeItem(key);
-                                            }
-                                        })();
-                                    </script>
-                                @endpush
-                            @else
-                                @push('scripts')
-                                    <script>sessionStorage.removeItem('autodoc-analysis-polls-{{ $document->id }}');</script>
-                                @endpush
                             @endif
 
                             @if (!empty($analysisResult['error']))

@@ -23,16 +23,27 @@
 
             <section class="account-profile">
 
-                <div class="account-profile-picture">
-                    <img src="{{ $profilePictureUrl }}" alt="Student Profile">
-                </div>
+                <div class="account-profile-identity">
+                    <div class="account-profile-picture">
+                        <img src="{{ $profilePictureUrl }}" alt="Student Profile">
+                    </div>
 
-                <div class="account-profile-info">
-                    <h2>{{ trim((Auth::user()->first_name ?? '') . ' ' . (Auth::user()->last_name ?? '')) ?: Auth::user()->name }}</h2>
-                    <p>{{ Auth::user()->student_number ?: 'Student number not provided' }}</p>
+                    <div class="account-profile-info">
+                        <h2>{{ trim((Auth::user()->first_name ?? '') . ' ' . (Auth::user()->last_name ?? '')) ?: Auth::user()->name }}</h2>
+                    </div>
                 </div>
 
                 <div class="account-details">
+
+                    <div class="account-detail-item">
+                        <h3>Student Number</h3>
+                        <p>{{ Auth::user()->student_number ?: 'Student number not provided' }}</p>
+                    </div>
+
+                    <div class="account-detail-item">
+                        <h3>MCC Email</h3>
+                        <p>{{ Auth::user()->email }}</p>
+                    </div>
 
                     <div class="account-detail-item">
                         <h3>Program</h3>
@@ -42,11 +53,6 @@
                     <div class="account-detail-item">
                         <h3>Year Level and Section</h3>
                         <p>{{ Auth::user()->year_level ?: 'Year not provided' }} - {{ Auth::user()->section ?: 'Section not provided' }}</p>
-                    </div>
-
-                    <div class="account-detail-item">
-                        <h3>MCC Email</h3>
-                        <p>{{ Auth::user()->email }}</p>
                     </div>
 
                 </div>

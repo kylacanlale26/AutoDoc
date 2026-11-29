@@ -19,22 +19,29 @@
 
             <section class="notifications-header">
                 <h1>Notifications</h1>
-                @if ($notifications->contains(fn ($notification) => $notification->read_at === null))
+                <div class="notifications-header-actions">
                     <form method="POST" action="{{ route('student.notifications.read-all') }}">
                         @csrf
                         <button type="submit" class="mark-all-read">Mark all as read</button>
                     </form>
-                @endif
+                    @if ($notifications->isNotEmpty())
+                        <form method="POST" action="{{ route('student.notifications.clear') }}" onsubmit="return confirm('Clear all notifications?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="clear-notifications">Clear notifications</button>
+                        </form>
+                    @endif
+                </div>
             </section>
 
             <section class="notifications-list">
 
                 @forelse (($notifications ?? []) as $notification)
 
-                    <a class="notification-item {{ $notification->read_at === null ? 'is-unread' : '' }}"
-                       href="{{ route('student.notifications.open', $notification->id) }}">
+                    <article class="notification-item {{ $notification->read_at === null ? 'is-unread' : '' }}">
 
-                        <div class="notification-content">
+                        <a class="notification-open" href="{{ route('student.notifications.open', $notification->id) }}">
+                          <div class="notification-content">
                             <h2 class="notification-status-heading">
                                 {{ isset($notification->data['status']) ? str_replace('_', ' ', ucfirst($notification->data['status'])) : 'Document update' }}
                             </h2>
@@ -45,13 +52,14 @@
                                 @endif
                             </p>
                             <span class="notification-time">{{ $notification->created_at->diffForHumans() }}</span>
-                        </div>
+                          </div>
 
-                        @if ($notification->read_at === null)
-                            <img src="{{ asset('icons/unread.svg') }}" alt="Unread" class="unread-indicator">
-                        @endif
+                          @if ($notification->read_at === null)
+                              <img src="{{ asset('icons/unread.svg') }}" alt="Unread" class="unread-indicator">
+                          @endif
+                        </a>
 
-                    </a>
+                    </article>
 
                 @empty
                     <div class="empty-notifications">No Notifications</div>

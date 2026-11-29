@@ -18,7 +18,16 @@
 }
 
 .upload-container {
+    width: 100%;
     padding: 16px 22px;
+    box-sizing: border-box;
+}
+
+.upload-container form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+    row-gap: 12px;
 }
 
 /* Page Header */
@@ -132,7 +141,9 @@
 
 /* Document Type */
 .document-type-section {
-    margin-bottom: 15px;
+    grid-column: 1;
+    width: min(100%, 420px);
+    margin-bottom: 0;
 }
 
 .document-type-section label {
@@ -176,11 +187,14 @@
 
 /* Upload Dropzone */
 .file-upload-section {
+    grid-column: 1 / -1;
     width: 100%;
 }
 
 .upload-dropzone {
-    min-height: 250px;
+    width: 100%;
+    margin: 0 auto;
+    min-height: 400px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -205,18 +219,23 @@
 }
 
 .upload-dropzone h2 {
+    max-width: 100%;
     margin: 0;
     font-size: 20px;
     font-weight: 700;
     text-align: center;
+    overflow-wrap: anywhere;
     color: black;
 }
 
 .upload-dropzone p {
+    max-width: 100%;
     margin: 2px 0 12px;
     font-size: 15px;
     letter-spacing: 0.5px;
     color: black;
+    text-align: center;
+    overflow-wrap: anywhere;
 }
 
 /* Browse Files Input */
@@ -281,10 +300,12 @@
     margin-top: 11px;
     font-size: 12px;
     color: black;
+    text-align: center;
 }
 
 /* Selected Files */
 .selected-files-section {
+    grid-column: 1 / -1;
     margin-top: 12px;
 }
 
@@ -373,12 +394,19 @@
 /* Submit Button */
 
 .upload-submit-section {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    align-self: end;
     margin-top: 13px;
+    display: flex;
+    justify-content: flex-start;
 }
 
 .upload-submit-section button {
-    width: 100%;
-    min-height: 55px;
+    width: auto;
+    min-width: 200px;
+    min-height: 48px;
+    padding: 0 24px;
     border: none;
     border-radius: 11px;
     background-color: #d32f2f;
@@ -391,4 +419,93 @@
 
 .upload-submit-section button:hover {
     background-color: #bd2025;
+}
+
+@media (max-width: 700px) {
+    .student-upload-layout {
+        display: block;
+    }
+
+    .student-upload-layout .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 6px 0;
+        border-right: 0;
+        border-bottom: 3px solid #951f1c;
+    }
+
+    .student-upload-layout .sidebar-nav {
+        flex-direction: row;
+        gap: 4px;
+        overflow-x: auto;
+        padding: 0 6px;
+    }
+
+    .student-upload-layout .sidebar-link {
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 10px 9px;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .student-upload-layout .sidebar-link.active {
+        border-bottom-color: #951f1c;
+    }
+
+    .student-upload-layout .sidebar-user {
+        display: none;
+    }
+
+    .student-upload-layout .student-main-content {
+        width: 100%;
+        height: auto;
+        min-height: calc(100vh - 120px);
+        overflow: visible;
+    }
+
+    .student-upload-layout .upload-container {
+        padding: 16px;
+    }
+
+    .student-upload-layout .upload-header h1 {
+        font-size: 28px;
+    }
+
+    .student-upload-layout .upload-dropzone {
+        width: 100%;
+        padding: 14px 10px;
+    }
+
+    .student-upload-layout .upload-dropzone h2 {
+        font-size: 18px;
+    }
+
+    .student-upload-layout .upload-dropzone small {
+        max-width: 100%;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .student-upload-layout .upload-container form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .student-upload-layout .document-type-section,
+    .student-upload-layout .upload-submit-section,
+    .student-upload-layout .file-upload-section,
+    .student-upload-layout .selected-files-section {
+        grid-column: 1;
+    }
+
+    .student-upload-layout .document-type-section { grid-row: 1; }
+    .student-upload-layout .upload-submit-section { grid-row: auto; }
+    .student-upload-layout .file-upload-section { grid-row: 3; }
+    .student-upload-layout .selected-files-section { grid-row: 4; }
+
+    .student-upload-layout .upload-submit-section button {
+        width: min(100%, 240px);
+    }
 }
