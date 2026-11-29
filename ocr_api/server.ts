@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
@@ -12,9 +13,9 @@ import type {
 } from './src/types/ocr.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
-const HOST = process.env.HOST || '127.0.0.1';
+const HOST = process.env.HOST || '0.0.0.0';
 const MAX_FILE_SIZE_BYTES = 20 * 1024 * 1024;
-const MODEL_ID = 'gemini-3.8-flash';
+const MODEL_ID = 'gemini-4-hydrogen';
 
 const SUPPORTED_MIME_TYPES = new Set([
   'application/pdf',
@@ -51,6 +52,13 @@ function normalizeMimeType(rawMime: string | undefined, fileName: string | undef
   const cleaned = (rawMime || '').split(';')[0].trim().toLowerCase();
   if (cleaned === 'image/jpg') {
     return 'image/jpeg';
+  }
+  if (
+    cleaned === 'application/x-pdf' ||
+    cleaned === 'application/acrobat' ||
+    cleaned === 'applications/vnd.pdf'
+  ) {
+    return 'application/pdf';
   }
   if (SUPPORTED_MIME_TYPES.has(cleaned)) {
     return cleaned;
@@ -117,7 +125,7 @@ const OCR_RESPONSE_SCHEMA = {
       properties: {
         documentType: {
           type: Type.STRING,
-          description: 'Category such as handwritten_note, commercial_invoice, inspection_form, identity_document, receipt, contract, medical_record, or general_document.',
+          description: 'Category such as birth_certificate, handwritten_note, commercial_invoice, inspection_form, identity_document, receipt, contract, medical_record, or general_document.',
         },
         summary: {
           type: Type.STRING,
@@ -341,7 +349,6 @@ function buildPrompt(
   verificationRules: string[],
   customFields: string[],
   languageHint: string,
-  includeSignatures: boolean,
 ): string {
   const lines: string[] = [
     'You are VeriDoc OCR, a precision multimodal document OCR and AI verification engine.',
@@ -360,17 +367,9 @@ function buildPrompt(
     '- Populate blocks with major semantic sections (max 10 blocks total: header, paragraph, handwritten, table, signature, stamp, checkbox) and accurate confidence scores (0-100).',
     '- Extract structured key-value pairs into fields, specifying whether each field came from printed text, handwritten ink, a stamp, or a signature.',
     '- Extract any tabular structures (line items, checklists, schedules) into tables with accurate headers and rows.',
+    '- SIGNATURE EXTRACTION INSTRUCTIONS: Detect every handwritten ink signature, digital signature, or initial block in the document. Populate extraction.signatures with signerName, roleOrLabel, signedDate, signatureType, pageNumber (1-indexed), locationHint, matchesPrintedName (compare against printed signer/inspector/doctor names if present), confidence (0-100), and normalized boundingBox coordinates (ymin, xmin, ymax, xmax on a 0 to 1000 scale tightly enclosing the signature strokes). Return an empty array if no signatures are present.',
+    '- VITAL RECORDS / BIRTH CERTIFICATE INSTRUCTIONS: When inspecting a birth certificate or vital record, extract Registry/Certificate Number, Child Full Name, Sex, Date of Birth, Time of Birth, Place/Facility of Birth, Mother Full/Maiden Name, Father Full Name, Date Filed/Registered, official registrar seal/stamp status, and all attendant/physician/registrar signatures.',
   );
-
-  if (includeSignatures) {
-    lines.push(
-      '- SIGNATURE EXTRACTION INSTRUCTIONS (REQUIRED): Detect every handwritten ink signature, digital signature, or initial block in the document. Populate extraction.signatures with signerName, roleOrLabel, signedDate, signatureType, pageNumber (1-indexed), locationHint, matchesPrintedName (compare against printed signer/inspector/doctor names if present), confidence (0-100), and normalized boundingBox coordinates (ymin, xmin, ymax, xmax on a 0 to 1000 scale tightly enclosing the signature strokes). Also include signature fields (such as Signer Name, Signature Date, Role) in extraction.fields when present. Return an empty array if no signatures appear.',
-    );
-  } else {
-    lines.push(
-      '- SIGNATURE EXTRACTION: Caller requested includeSignatures=false; return an empty array for extraction.signatures.',
-    );
-  }
 
   if (customFields.length > 0) {
     lines.push(
@@ -380,7 +379,7 @@ function buildPrompt(
 
   lines.push(
     'VERIFICATION & AUDIT INSTRUCTIONS:',
-    '- Perform thorough integrity checks appropriate to the document type: mathematical arithmetic verification (line items -> subtotal -> tax -> total), date/chronology consistency, completeness of required fields/signatures/checkboxes, legibility assessment, and visual anomaly/alteration detection.',
+    '- Perform thorough integrity checks appropriate to the document type: mathematical arithmetic verification (line items -> subtotal -> tax -> total), date/chronology consistency (e.g. for birth certificates, confirm Date Filed/Registered is on or after Date of Birth and verify official seal/registrar signature presence), completeness of required fields/signatures/checkboxes, legibility assessment, and visual anomaly/alteration detection.',
     '- Only set overallStatus to "verified" when all critical checks pass and there are no unresolved anomalies. Use "needs_review" for minor legibility ambiguity or inconclusive checks. Use "flagged" if arithmetic fails, a required rule fails, or tampering/contradictions are detected.',
   );
 
@@ -412,17 +411,14 @@ async function runGeminiOcrWithRetry(
   verificationRules: string[],
   customFields: string[],
   languageHint: string,
-  includeSignatures: boolean,
 ): Promise<OcrDocumentResult> {
   const ai = getAiClient();
   const startedAt = Date.now();
   const base64Data = buffer.toString('base64');
-  const prompt = buildPrompt(mode, verificationRules, customFields, languageHint, includeSignatures);
+  const prompt = buildPrompt(mode, verificationRules, customFields, languageHint);
 
   let lastError: unknown;
-  // This runs inside an asynchronous job, so allow temporary model-capacity
-  // errors a wider recovery window without making the upload request wait.
-  const maxAttempts = 5;
+  const maxAttempts = 3;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
@@ -467,7 +463,6 @@ async function runGeminiOcrWithRetry(
       const requestId = `req_${crypto.randomBytes(6).toString('hex')}`;
       const processedAt = new Date().toISOString();
 
-      const signaturesList = includeSignatures ? (parsed.extraction.signatures ?? []) : [];
       const result: OcrDocumentResult = {
         requestId,
         processedAt,
@@ -477,10 +472,7 @@ async function runGeminiOcrWithRetry(
         fileSizeBytes: buffer.length,
         mode,
         documentClassification: parsed.documentClassification,
-        extraction: {
-          ...parsed.extraction,
-          signatures: signaturesList,
-        },
+        extraction: parsed.extraction,
         verification: parsed.verification,
       };
 
@@ -491,8 +483,6 @@ async function runGeminiOcrWithRetry(
         fileSizeBytes: buffer.length,
         documentType: result.documentClassification.documentType,
         containsHandwriting: result.documentClassification.containsHandwriting,
-        containsSignatures: result.documentClassification.containsSignatures || signaturesList.length > 0,
-        signatureCount: signaturesList.length,
         overallStatus: result.verification.overallStatus,
         confidenceScore: result.verification.confidenceScore,
         durationMs,
@@ -511,8 +501,7 @@ async function runGeminiOcrWithRetry(
       const status = (error as { status?: number })?.status;
       // Retry only on transient rate limit or 5xx errors
       if (attempt < maxAttempts && (status === 429 || (status && status >= 500))) {
-        const retryDelayMs = Math.min(2000 * (2 ** (attempt - 1)), 15000);
-        await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
+        await new Promise((resolve) => setTimeout(resolve, 1500 * attempt));
         continue;
       }
       break;
@@ -529,26 +518,6 @@ const upload = multer({
   },
 });
 
-function requireOcrApiToken(req: Request, res: Response, next: NextFunction): void {
-  const expectedToken = process.env.OCR_API_TOKEN;
-  const authorization = req.header('authorization') || '';
-  const suppliedToken = authorization.match(/^Bearer\s+(.+)$/i)?.[1] || '';
-
-  if (!expectedToken) {
-    res.status(503).json({ error: 'OCR_API_TOKEN is not configured on the OCR service.' });
-    return;
-  }
-
-  const expected = Buffer.from(expectedToken);
-  const supplied = Buffer.from(suppliedToken);
-  if (expected.length !== supplied.length || !crypto.timingSafeEqual(expected, supplied)) {
-    res.status(401).json({ error: 'Unauthorized OCR API request.' });
-    return;
-  }
-
-  next();
-}
-
 function parseOcrRequest(
   req: Request,
   forcedMode?: ProcessingMode,
@@ -560,7 +529,6 @@ function parseOcrRequest(
   verificationRules: string[];
   customFields: string[];
   languageHint: string;
-  includeSignatures: boolean;
   clientReference?: string;
 } | { errorStatus: number; errorBody: Record<string, unknown> } {
   let buffer: Buffer | null = null;
@@ -570,7 +538,6 @@ function parseOcrRequest(
   let verificationRules: string[] = [];
   let customFields: string[] = [];
   let languageHint = '';
-  let includeSignatures = true;
   let clientReference: string | undefined;
 
   if (req.file) {
@@ -584,9 +551,6 @@ function parseOcrRequest(
     verificationRules = parseStringList(req.body?.verificationRules ?? req.body?.rules);
     customFields = parseStringList(req.body?.customFields ?? req.body?.fields);
     languageHint = String(req.body?.language || '').trim();
-    if (req.body?.includeSignatures !== undefined) {
-      includeSignatures = String(req.body.includeSignatures).trim().toLowerCase() !== 'false';
-    }
     clientReference = req.body?.clientReference ? String(req.body.clientReference).trim() : undefined;
   } else if (req.body && typeof req.body.fileBase64 === 'string') {
     const rawBase64 = req.body.fileBase64.replace(/^data:[^;]+;base64,/, '');
@@ -600,9 +564,6 @@ function parseOcrRequest(
     verificationRules = parseStringList(req.body.verificationRules ?? req.body.rules);
     customFields = parseStringList(req.body.customFields ?? req.body.fields);
     languageHint = String(req.body.language || '').trim();
-    if (req.body.includeSignatures !== undefined) {
-      includeSignatures = req.body.includeSignatures !== false && String(req.body.includeSignatures).trim().toLowerCase() !== 'false';
-    }
     clientReference = req.body.clientReference ? String(req.body.clientReference).trim() : undefined;
   }
 
@@ -634,7 +595,6 @@ function parseOcrRequest(
     verificationRules,
     customFields,
     languageHint,
-    includeSignatures,
     clientReference,
   };
 }
@@ -678,7 +638,6 @@ function createAsyncJob(
     verificationRules: string[];
     customFields: string[];
     languageHint: string;
-    includeSignatures: boolean;
     clientReference?: string;
   },
 ): OcrJobRecord {
@@ -703,7 +662,6 @@ function createAsyncJob(
     parsed.verificationRules,
     parsed.customFields,
     parsed.languageHint,
-    parsed.includeSignatures,
   )
     .then((result) => {
       job.status = 'completed';
@@ -728,15 +686,13 @@ async function sendCompletionCallback(
 ): Promise<void> {
   const callbackUrl = process.env.LARAVEL_CALLBACK_URL;
   const token = process.env.OCR_API_TOKEN;
-  if (!callbackUrl || !token || !job.clientReference) {
-    return;
-  }
+  if (!callbackUrl || !token || !job.clientReference) return;
 
   try {
     const target = new URL(callbackUrl);
-    if (!['http:', 'https:'].includes(target.protocol)
-      || !['localhost', '127.0.0.1', '[::1]'].includes(target.hostname)) {
-      console.error('LARAVEL_CALLBACK_URL must point to a trusted local Laravel endpoint.');
+    const isLoopback = ['localhost', '127.0.0.1', '[::1]'].includes(target.hostname);
+    if (target.protocol !== 'https:' && !(target.protocol === 'http:' && isLoopback)) {
+      console.error('LARAVEL_CALLBACK_URL must use HTTPS, except for a local loopback URL.');
       return;
     }
 
@@ -753,7 +709,6 @@ async function sendCompletionCallback(
       }),
       signal: AbortSignal.timeout(10000),
     });
-
     if (!response.ok) {
       console.error(`Laravel callback for OCR job ${job.jobId} returned HTTP ${response.status}.`);
     }
@@ -761,6 +716,25 @@ async function sendCompletionCallback(
     const message = error instanceof Error ? error.message : 'Unknown callback error.';
     console.error(`Laravel callback for OCR job ${job.jobId} failed: ${message}`);
   }
+}
+
+function requireOcrApiToken(req: Request, res: Response, next: NextFunction): void {
+  const expectedToken = process.env.OCR_API_TOKEN;
+  const authorization = req.header('authorization') || '';
+  const suppliedToken = authorization.match(/^Bearer\s+(.+)$/i)?.[1] || '';
+
+  if (!expectedToken) {
+    res.status(503).json({ error: 'OCR_API_TOKEN is not configured on the OCR service.' });
+    return;
+  }
+
+  const expected = Buffer.from(expectedToken);
+  const supplied = Buffer.from(suppliedToken);
+  if (expected.length !== supplied.length || !crypto.timingSafeEqual(expected, supplied)) {
+    res.status(401).json({ error: 'Unauthorized OCR API request.' });
+    return;
+  }
+  next();
 }
 
 async function handleOcrEndpoint(
@@ -800,7 +774,6 @@ async function handleOcrEndpoint(
       parsed.verificationRules,
       parsed.customFields,
       parsed.languageHint,
-      parsed.includeSignatures,
     );
 
     res.status(200).json(result);
@@ -839,7 +812,7 @@ async function startServer(): Promise<void> {
     });
   });
 
-  // Keep document processing and the in-memory audit ledger private to Laravel.
+  // Keep document processing and stored scan results private to the AutoDoc backend.
   app.use('/api/v1/ocr', requireOcrApiToken);
 
   app.post('/api/v1/ocr/process', upload.single('file'), (req: Request, res: Response) => {
@@ -901,12 +874,28 @@ async function startServer(): Promise<void> {
     next();
   });
 
-  app.use((_req: Request, res: Response) => {
-    res.status(404).json({ error: 'Not found.' });
-  });
+  if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  } else {
+    const distDir = path.resolve(process.cwd(), 'dist');
+    app.use(express.static(distDir));
+    app.get('*', (_req: Request, res: Response) => {
+      const indexFile = path.join(distDir, 'index.html');
+      if (fs.existsSync(indexFile)) {
+        res.sendFile(indexFile);
+      } else {
+        res.status(404).send('Build output not found. Run npm run build first.');
+      }
+    });
+  }
 
   app.listen(PORT, HOST, () => {
-    console.log(`VeriDoc OCR API listening on http://${HOST}:${PORT}`);
+    console.log(`VeriDoc OCR server listening on http://localhost:${PORT}`);
   });
 }
 

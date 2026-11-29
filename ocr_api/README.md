@@ -1,23 +1,27 @@
-# AutoDoc document analysis API
+# VeriDoc OCR API for AutoDoc
 
-This is the Express API adapted from `kylacanlale26/ocr-with-signature-recognition`. It accepts a PDF, PNG, or JPEG at `POST /api/v1/ocr/process`, uses the Google Gemini API to extract document text and signature details, and returns structured JSON to Laravel. Laravel stores the analysis and keeps the document pending for an administrator to review.
+This service is based on [kylacanlale26/VeriDoc-OCR](https://github.com/kylacanlale26/VeriDoc-OCR). It provides the VeriDoc OCR workbench and an Express API for PDF and image extraction, signature detection, and rule-based AI verification. Laravel submits asynchronous jobs, polls their status, and receives a completion callback.
 
-## Run locally on Windows
+## Local setup
 
-1. Copy `.env.example` to `.env`.
-2. Set `GEMINI_API_KEY` to an API key from Google AI Studio. Generate a long random `OCR_API_TOKEN` and put the same token in `autodoc_web/.env`. Set `LARAVEL_CALLBACK_URL` to the local Laravel callback address shown in `.env.example` (update the port if Laravel uses a different one).
-3. Use Node.js 24 or newer. From this directory run `npm install`, then `npm start`.
-4. Check `http://127.0.0.1:3000/api/v1/health`.
+1. Copy `.env.example` to `.env` if this directory does not already have a `.env` file.
+2. Set `GEMINI_API_KEY` and `OCR_API_TOKEN`. Use the same token in `autodoc_web/.env` as `OCR_API_TOKEN`.
+3. Set `LARAVEL_CALLBACK_URL` to Laravel's `/api/document-analysis/callback` endpoint. Use `http://127.0.0.1:8000/api/document-analysis/callback` for local development.
+4. Use Node.js 22.13+ (Node 24 LTS is recommended), run `npm install`, then `npm start`.
+5. Visit `http://127.0.0.1:3000` for the VeriDoc workbench and `http://127.0.0.1:3000/api/v1/health` to check service availability.
 
-The server binds to `127.0.0.1` by default. For a private Docker or server deployment, set `HOST=0.0.0.0` and restrict access with a firewall or private network. All `/api/v1/ocr/*` routes require `Authorization: Bearer <OCR_API_TOKEN>`; the health endpoint is public.
+The OCR routes under `/api/v1/ocr/*` require `Authorization: Bearer <OCR_API_TOKEN>`. The health endpoint is public. The workbench asks for the shared token in its sidebar and retains it for the current browser session.
 
-## API behavior
+## AutoDoc API contract
 
-- Accepted multipart field: `file` (PDF, PNG, or JPEG; maximum 20 MB).
-- Optional fields: `mode`, `language`, `includeSignatures`, `customFields`, and `verificationRules`.
-- Laravel submits to `POST /api/v1/ocr/jobs`, which returns immediately with a job ID while Gemini processes the document. On completion, the API posts the result to the fixed local Laravel callback endpoint, which updates the document status and notifies the student.
-- The API accepts callback URLs only from `LARAVEL_CALLBACK_URL` and requires the target host to be loopback, so requests cannot choose an arbitrary destination.
-- OCR jobs are held in memory by this local service. If it restarts before a job finishes, that job is lost and the document must be reviewed manually or uploaded again.
-- This service sends each uploaded document, the student's full name, and the student's number to Google Gemini for extraction and verification, as authorized for this AutoDoc integration.
-- A `verified` Gemini verdict maps the AutoDoc document status to `verified`. `needs_review`, `flagged`, or failed analysis maps to `needs_correction` with the analysis reason saved. While OCR is processing, the document remains `pending`. These automated results are suggestions, and an administrator can still review or change the document status.
-- Jobs and the sample audit ledger are in memory and reset when the service restarts. Laravel stores completed analysis alongside its document record.
+- `POST /api/v1/ocr/jobs` accepts multipart form data with `file`, `mode`, `language`, `includeSignatures`, `customFields`, `verificationRules`, and `clientReference`. It returns a `jobId` immediately.
+- `GET /api/v1/ocr/jobs/:jobId` returns `processing`, `completed` with `result`, or `failed` with an error.
+- `POST /api/v1/ocr/process` also supports synchronous processing for direct API callers.
+- On completion, the service posts `clientReference`, `jobId`, and the result or error to `LARAVEL_CALLBACK_URL` using the shared bearer token. Production callback URLs must use HTTPS; local HTTP is allowed only for loopback addresses.
+- The result preserves the fields Laravel reads: `verification.overallStatus`, `verification.verdictSummary`, `verification.anomalyFlags`, and `extraction.rawText`.
+
+Jobs and the sample ledger are held in memory and are lost on service restart. Laravel stores completed analyses in its database. Run one OCR API instance per job set unless persistent job storage is added.
+
+## Deployment
+
+Deploy this directory as its own Node service. Set the build command to `npm install && npm run build` and the start command to `npm start`. Configure `NODE_ENV=production`, `HOST=0.0.0.0`, `PORT` (from the host), `GEMINI_API_KEY`, `OCR_API_TOKEN`, and `LARAVEL_CALLBACK_URL` as platform environment variables. Set Laravel's `OCR_API_URL` to `https://<ocr-service-host>/api/v1/ocr/process` and give Laravel the same `OCR_API_TOKEN`. Deploy Laravel with a public HTTPS URL so the OCR service can call its callback route.
