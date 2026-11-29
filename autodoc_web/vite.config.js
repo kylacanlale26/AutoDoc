@@ -19,6 +19,7 @@ export default defineConfig({
                 'resources/css/sidebar/admin-sidebar.css',
                 'resources/css/sidebar/student-sidebar.css',
                 'resources/css/layouts/master.css',
+                'resources/css/responsive.css',
                 'resources/css/dark-theme.css',
                 'resources/css/student/account.css',
                 'resources/css/student/dashboard.css',
