@@ -28,6 +28,34 @@ video {
 }
 
 @media (max-width: 1024px) {
+    :is(.student-layout, .admin-layout, .welcome-page, .student-onboarding-page) h1 {
+        font-size: 28px;
+        line-height: 1.2;
+    }
+
+    :is(.student-layout, .admin-layout, .welcome-page, .student-onboarding-page) h2 {
+        font-size: 18px;
+        line-height: 1.25;
+    }
+
+    :is(.student-layout, .admin-layout, .welcome-page, .student-onboarding-page) h3 {
+        font-size: 14px;
+        line-height: 1.3;
+    }
+
+    :is(.student-layout, .admin-layout, .welcome-page, .student-onboarding-page) :is(p, span, label, small, li, button, input, select, textarea, td, th) {
+        font-size: 14px;
+        line-height: 1.35;
+    }
+
+    :is(.student-layout, .admin-layout, .welcome-page, .student-onboarding-page) :is(a, strong, em, b, time, output) {
+        font-size: 14px;
+    }
+
+    :is(.student-layout, .admin-layout) .sidebar-link {
+        font-size: 14px;
+    }
+
     .document-summary,
     .admin-summary {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -48,6 +76,36 @@ video {
 
     .review-content {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .upload-rules-section,
+    .upload-rule-item {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .upload-rule-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(140px, 38%);
+        align-items: center;
+        gap: 12px;
+    }
+
+    .upload-rule-info {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .upload-rule-info h3,
+    .upload-rule-info p {
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .upload-rule-input {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
     }
 }
 
@@ -295,6 +353,26 @@ video {
 }
 
 @media (max-width: 560px) {
+    :is(.student-layout, .admin-layout, .welcome-page, .student-onboarding-page) h1 {
+        font-size: 24px;
+    }
+
+    :is(.student-layout, .admin-layout, .welcome-page, .student-onboarding-page) h2 {
+        font-size: 17px;
+    }
+
+    :is(.student-layout, .admin-layout, .welcome-page, .student-onboarding-page) h3 {
+        font-size: 13px;
+    }
+
+    :is(.student-layout, .admin-layout, .welcome-page, .student-onboarding-page) :is(p, span, label, small, li, button, input, select, textarea, td, th) {
+        font-size: 13px;
+    }
+
+    :is(.student-layout, .admin-layout, .welcome-page, .student-onboarding-page) :is(a, strong, em, b, time, output) {
+        font-size: 13px;
+    }
+
     .welcome-page {
         min-height: calc(100vh - 56px);
         margin-top: 56px;
@@ -369,7 +447,7 @@ video {
     }
 
     .summary-card h2 {
-        font-size: 21px;
+        font-size: 19px;
     }
 
     .summary-card span,
@@ -385,7 +463,7 @@ video {
     }
 
     .admin-summary-card h2 {
-        font-size: 26px;
+        font-size: 22px;
     }
 
     .sidebar {
@@ -428,7 +506,7 @@ video {
     .verification-header h1,
     .review-header h1,
     .settings-header h1 {
-        font-size: clamp(23px, 7vw, 30px);
+        font-size: clamp(21px, 5.5vw, 25px);
         line-height: 1.2;
     }
 
@@ -580,5 +658,12 @@ video {
 
     .microsoft-button {
         width: 100%;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 1024px) {
+    .admin-dashboard-bottom {
+        grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr);
+        gap: 18px;
     }
 }
