@@ -85,18 +85,28 @@ themeButton?.addEventListener('click', () => {
 
 if (sidebarButton && appSidebar) {
     sidebarButton.hidden = false;
+    const sidebarBackdrop = document.createElement('button');
+    sidebarBackdrop.type = 'button';
+    sidebarBackdrop.className = 'sidebar-backdrop';
+    sidebarBackdrop.setAttribute('aria-label', 'Close navigation menu');
+    sidebarBackdrop.hidden = true;
+    document.body.appendChild(sidebarBackdrop);
 
     const closeSidebar = () => {
         appSidebar.classList.remove('is-open');
+        sidebarBackdrop.hidden = true;
         sidebarButton.setAttribute('aria-expanded', 'false');
         sidebarButton.setAttribute('aria-label', 'Open navigation menu');
     };
 
     sidebarButton.addEventListener('click', () => {
         const isOpen = appSidebar.classList.toggle('is-open');
+        sidebarBackdrop.hidden = !isOpen;
         sidebarButton.setAttribute('aria-expanded', String(isOpen));
         sidebarButton.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
     });
+
+    sidebarBackdrop.addEventListener('click', closeSidebar);
 
     appSidebar.querySelectorAll('.sidebar-link').forEach((link) => {
         link.addEventListener('click', closeSidebar);
@@ -113,6 +123,6 @@ if (sidebarButton && appSidebar) {
     });
 
     window.addEventListener('resize', () => {
-        if (window.innerWidth > 760) closeSidebar();
+        if (window.innerWidth > 1024) closeSidebar();
     });
 }

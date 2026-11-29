@@ -47,16 +47,16 @@
     </a>
 
     <div class="theme">
-        @if (auth()->check())
-            <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="appSidebar" hidden>
-                <span></span><span></span><span></span>
-            </button>
-        @endif
         <button id="themeToggle" class="theme-icon" type="button" aria-label="Switch to dark mode" aria-pressed="false"
                 data-light-icon="{{ Vite::asset('resources/images/icons/dark-theme-toggle.svg') }}"
                 data-dark-icon="{{ Vite::asset('resources/images/icons/light-theme-toggle.svg') }}">
             <img id="themeIcon" src="{{ Vite::asset('resources/images/icons/dark-theme-toggle.svg') }}" alt="Toggle Theme">
         </button>
+        @if (auth()->check())
+            <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="appSidebar" hidden>
+                <span></span><span></span><span></span>
+            </button>
+        @endif
     </div>
 </header>
 @endunless
