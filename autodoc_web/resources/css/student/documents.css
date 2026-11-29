@@ -241,7 +241,6 @@
     cursor: pointer;
 }
 
-.submission-more-button:hover,
 .submission-more-button[aria-expanded="true"] {
     background: #eeeeee;
 }

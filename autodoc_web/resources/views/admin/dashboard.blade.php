@@ -117,6 +117,34 @@
 
             </section>
 
+            <section class="admin-recent-students">
+                <div class="admin-recent-students-header">
+                    <div>
+                        <h2>Recent Students</h2>
+                        <p>{{ $studentCount ?? 0 }} registered students</p>
+                    </div>
+                    <a href="{{ route('admin.student-accounts') }}">View all students</a>
+                </div>
+
+                <div class="admin-recent-students-list">
+                    @forelse (($recentStudents ?? []) as $student)
+                        @php
+                            $studentName = $student->name ?: trim(($student->first_name ?? '') . ' ' . ($student->last_name ?? ''));
+                        @endphp
+                        <a class="admin-recent-student" href="{{ route('admin.student-docs', $student) }}">
+                            <span class="admin-recent-student-info">
+                                <strong>{{ $studentName !== '' ? $studentName : 'Student' }}</strong>
+                                <span class="admin-recent-student-program">{{ $student->course ?: 'Program not provided' }}</span>
+                                <span>{{ $student->student_number ?: 'Student number not provided' }}</span>
+                            </span>
+                            <span class="admin-recent-student-action">View documents&nbsp;›</span>
+                        </a>
+                    @empty
+                        <p class="admin-recent-students-empty">No student accounts yet.</p>
+                    @endforelse
+                </div>
+            </section>
+
         </div>
 
     </main>

@@ -1,3 +1,4 @@
+import './layouts/master';
 import './bootstrap';
 
 const loadingScreen = document.getElementById('autodocLoadingScreen');
@@ -18,7 +19,15 @@ if (loadingScreen) {
         showLoadingScreen();
     });
     document.addEventListener('submit', (event) => {
-        if (event.target instanceof HTMLFormElement && event.target.target !== '_blank') showLoadingScreen();
+        const form = event.target;
+        if (
+            form instanceof HTMLFormElement &&
+            form.target !== '_blank' &&
+            !event.defaultPrevented &&
+            form.hasAttribute('data-loading-screen')
+        ) {
+            showLoadingScreen();
+        }
     });
 }
 

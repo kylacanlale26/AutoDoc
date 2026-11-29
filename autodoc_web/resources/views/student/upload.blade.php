@@ -17,7 +17,7 @@
     )));
     $acceptedFormatsLabel = implode(', ', $acceptedFormatLabels);
 @endphp
-<div class="student-layout">
+<div class="student-layout student-upload-layout">
 
     @include('sidebar.student-sidebar')
 
@@ -56,7 +56,16 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('student.upload.store') }}" enctype="multipart/form-data">
+            <form
+                method="POST"
+                action="{{ route('student.upload.store') }}"
+                enctype="multipart/form-data"
+                data-loading-screen
+                data-upload-max-size-bytes="{{ (int) ($uploadSettings->max_file_size_mb * 1024 * 1024) }}"
+                data-upload-max-size-mb="{{ $uploadSettings->max_file_size_mb }}"
+                data-upload-formats="{{ implode(',', $acceptedFormats) }}"
+                data-upload-format-labels="{{ implode(', ', $acceptedFormatLabels) }}"
+            >
 
                 @csrf
                 <section class="document-type-section">
@@ -137,113 +146,6 @@
 </div>
 @endsection
 
-@php
-    $uploadRulesForJs = [
-        'maxFileSizeBytes' => $uploadSettings->max_file_size_mb * 1024 * 1024,
-        'maxFileSizeMb' => $uploadSettings->max_file_size_mb,
-        'allowedFormats' => $acceptedFormats,
-        'allowedFormatLabels' => $acceptedFormatLabels,
-    ];
-@endphp
-
 @push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const successDialog = document.getElementById('uploadSuccessDialog');
-    if (successDialog instanceof HTMLDialogElement && !successDialog.open) {
-        successDialog.showModal();
-        document.getElementById('closeUploadSuccess')?.addEventListener('click', () => {
-            successDialog.close();
-        });
-    }
-
-    const input = document.getElementById('documentFiles');
-    const dropzone = document.querySelector('.upload-dropzone');
-    const filesList = document.querySelector('.selected-files');
-    const errorMessage = document.getElementById('uploadError');
-    if (!input || !dropzone || !filesList || !errorMessage) return;
-
-    const uploadRules = @json($uploadRulesForJs);
-    const maxFileSize = uploadRules.maxFileSizeBytes;
-    const allowedFormats = uploadRules.allowedFormats.map((format) => format.toLowerCase());
-    let selectedFiles = [];
-
-    const syncInput = () => {
-        const transfer = new DataTransfer();
-        selectedFiles.forEach((file) => transfer.items.add(file));
-        input.files = transfer.files;
-    };
-
-    const renderFiles = () => {
-        filesList.replaceChildren();
-        selectedFiles.forEach((file, index) => {
-            const row = document.createElement('div');
-            row.className = 'selected-file';
-            const details = document.createElement('div');
-            details.className = 'selected-file-details';
-            const name = document.createElement('span');
-            name.className = 'selected-file-name';
-            name.textContent = file.name;
-            const size = document.createElement('span');
-            size.className = 'selected-file-size';
-            size.textContent = file.size < 1024 * 1024
-                ? `${Math.max(1, Math.round(file.size / 1024))} KB`
-                : `${(file.size / (1024 * 1024)).toFixed(1)} MB`;
-            details.append(name, size);
-
-            const remove = document.createElement('button');
-            remove.type = 'button';
-            remove.className = 'remove-file';
-            remove.setAttribute('aria-label', `Remove ${file.name}`);
-            remove.textContent = '�';
-            remove.addEventListener('click', () => {
-                selectedFiles = selectedFiles.filter((_, i) => i !== index);
-                syncInput();
-                renderFiles();
-            });
-
-            row.append(details, remove);
-            filesList.append(row);
-        });
-    };
-
-    const acceptFiles = (files) => {
-        const incomingFiles = Array.from(files);
-        if (incomingFiles.length > 1) {
-            selectedFiles = [];
-            syncInput();
-            renderFiles();
-            errorMessage.textContent = 'Choose only one file for this document type.';
-            return;
-        }
-
-        const file = incomingFiles[0];
-        const extension = file?.name.split('.').pop()?.toLowerCase() ?? '';
-        const hasAllowedFormat = allowedFormats.includes(extension);
-        const valid = file && hasAllowedFormat && file.size <= maxFileSize;
-        selectedFiles = valid ? [file] : [];
-        syncInput();
-        errorMessage.textContent = file && !valid
-            ? `Choose a ${uploadRules.allowedFormatLabels.join(', ')} file no larger than ${uploadRules.maxFileSizeMb} MB.`
-            : '';
-        renderFiles();
-    };
-
-    input.addEventListener('change', () => acceptFiles(Array.from(input.files || [])));
-
-    ['dragenter', 'dragover'].forEach((name) => dropzone.addEventListener(name, (event) => {
-        event.preventDefault();
-        dropzone.classList.add('drag-over');
-    }));
-    ['dragleave', 'dragend'].forEach((name) => dropzone.addEventListener(name, () => {
-        dropzone.classList.remove('drag-over');
-    }));
-    dropzone.addEventListener('drop', (event) => {
-        event.preventDefault();
-        dropzone.classList.remove('drag-over');
-        acceptFiles(Array.from(event.dataTransfer?.files || []));
-    });
-});
-</script>
+    @vite('resources/js/students/upload.js')
 @endpush
-

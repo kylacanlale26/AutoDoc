@@ -40,7 +40,14 @@ class StudentNotificationController extends Controller
 
     public function markAllRead(): RedirectResponse
     {
-        Auth::user()->unreadNotifications->markAsRead();
+        Auth::user()->unreadNotifications()->update(['read_at' => now()]);
+
+        return redirect()->route('student.notifications');
+    }
+
+    public function clear(): RedirectResponse
+    {
+        Auth::user()->notifications()->delete();
 
         return redirect()->route('student.notifications');
     }

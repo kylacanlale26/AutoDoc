@@ -111,6 +111,8 @@ Route::prefix('student')->name('student.')
             ->name('notifications');
         Route::post('/notifications/read-all', [StudentNotificationController::class, 'markAllRead'])
             ->name('notifications.read-all');
+        Route::delete('/notifications', [StudentNotificationController::class, 'clear'])
+            ->name('notifications.clear');
         Route::get('/notifications/{notificationId}', [StudentNotificationController::class, 'open'])
             ->name('notifications.open');
 
@@ -131,8 +133,15 @@ Route::prefix('admin')->name('admin.')
                     ->count(),
             ];
             $recentSubmissions = (clone $documents)->with('student')->latest()->limit(3)->get();
-
-            return view('admin.dashboard', compact('documentCounts', 'recentSubmissions'));
+            $studentCount = User::query()
+                ->whereRaw('LOWER(account_role) = ?', ['student'])
+                ->count();
+            $recentStudents = User::query()
+                ->whereRaw('LOWER(account_role) = ?', ['student'])
+                ->latest()
+                ->limit(5)
+                ->get();
+            return view('admin.dashboard', compact('documentCounts', 'recentSubmissions', 'studentCount', 'recentStudents'));
         })->name('dashboard');
 
         Route::get('/submissions', function () {

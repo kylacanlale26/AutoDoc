@@ -38,9 +38,20 @@
 /* Student Profile */
 .account-profile {
     width: 100%;
+    display: grid;
+    grid-template-columns: minmax(200px, 280px) minmax(0, 720px);
+    justify-content: center;
+    align-items: start;
+    gap: 32px;
+}
+
+.account-profile-identity {
     display: flex;
     flex-direction: column;
     align-items: center;
+    align-self: stretch;
+    justify-content: center;
+    text-align: center;
 }
 
 /* Profile Picture */
@@ -53,7 +64,7 @@
     margin-top: 1px;
     margin-bottom: 10px;
     overflow: hidden;
-    border: 1px solid #d9d9d9;
+    border: 1px solid #000;
     border-radius: 50%;
 }
 
@@ -66,87 +77,98 @@
 
 /* Student Information */
 .account-profile-info {
-    text-align: center;
-    margin-bottom: 25px;
+    width: 100%;
+    margin-top: 10px;
 }
 
 .account-profile-info h2 {
     margin: 0;
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 700;
-    color: black;
-}
-
-.account-profile-info p {
-    margin: 2px 0 0;
-    font-size: 13px;
-    letter-spacing: 0.5px;
     color: black;
 }
 
 /* Account Details */
 .account-details {
-    width: 80%;
-    max-width: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
 }
 
 .account-detail-item {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 12px 10px;
-    text-align: center;
-    border-bottom: 2px dashed #d9d9d9;
-}
-
-.account-detail-item:last-child {
-    border-bottom: none;
+    align-items: flex-start;
+    width: 100%;
+    padding: 13px;
+    text-align: left;
+    background: #fff;
+    border: 1px solid #000;
+    border-radius: 12px;
 }
 
 .account-detail-item h3 {
     margin: 0;
-    font-size: 15px;
+    font-size: 12px;
     font-weight: 600;
-    color: black;
+    color: #60666c;
 }
 
 .account-detail-item p {
-    margin: 3px 0 0;
+    margin: 4px 0 0;
     font-size: 15px;
-    color: black;
+    font-weight: 700;
+    color: #17191c;
 }
 
 .account-document-lists {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
-    margin: 32px auto 0;
-    width: min(100%, 1000px);
+    margin: 18px auto 0;
+    width: 100%;
+}
+
+@media (max-width: 900px) {
+    .account-profile {
+        grid-template-columns: minmax(160px, 0.4fr) minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .account-document-lists {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 .account-document-list {
+    min-height: 360px;
     padding: 16px;
-    border: 1px solid #dedede;
-    border-radius: 10px;
+    border: 0;
+    border-radius: 12px;
 }
 
 .account-document-list h2 {
     margin: 0 0 10px;
     font-size: 18px;
+    font-weight: 700;
 }
 
 .account-document-row {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding: 10px 4px;
-    border-bottom: 1px solid #e4e4e4;
+    margin-bottom: 7px;
+    padding: 13px;
+    overflow-wrap: anywhere;
+    border: 1px solid #000;
+    border-radius: 12px;
     color: inherit;
     text-decoration: none;
 }
 
 .account-document-row:last-child {
-    border-bottom: 0;
+    margin-bottom: 0;
 }
 
 .account-document-row span,
@@ -161,16 +183,68 @@
 
 .account-document-list-correction .account-document-row:hover {
     background: #fff1f0;
+    border-color: #000;
 }
 
-:root[data-theme="dark"] .account-document-list {
-    border-color: #41474d;
-}
-
+:root[data-theme="dark"] .account-document-list,
+:root[data-theme="dark"] .account-detail-item,
 :root[data-theme="dark"] .account-document-row {
-    border-color: #41474d;
+    background-color: #22262a;
+    border-color: #000;
+}
+
+:root[data-theme="dark"] .account-profile-picture {
+    border-color: #000;
+}
+
+:root[data-theme="dark"] .account-detail-item h3 {
+    color: #aeb6bd;
+}
+
+:root[data-theme="dark"] .account-detail-item p {
+    color: #eceff1;
 }
 
 :root[data-theme="dark"] .account-document-list-correction .account-document-row:hover {
     background: #3a2021;
+    border-color: #000;
+}
+
+@media (max-width: 640px) {
+    .account-container {
+        padding: 16px;
+    }
+
+    .account-header h1 {
+        font-size: 28px;
+    }
+
+    .account-profile {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .account-profile-identity {
+        width: 100%;
+    }
+
+    .account-profile-picture {
+        width: 112px;
+        height: 112px;
+    }
+
+    .account-profile-info h2 {
+        font-size: 20px;
+    }
+
+    .account-document-lists {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        gap: 12px;
+    }
+
+    .account-document-list {
+        min-width: 0;
+        padding: 13px;
+    }
 }
