@@ -39,6 +39,8 @@ if (loadingScreen) {
 }
 
 const themeButton = document.getElementById('themeToggle');
+const sidebarButton = document.getElementById('sidebarToggle');
+const appSidebar = document.getElementById('appSidebar');
 const themeIcon = document.getElementById('themeIcon');
 const appLogo = document.getElementById('appLogo');
 const loadingLogo = document.getElementById('loadingLogo');
@@ -80,3 +82,37 @@ themeButton?.addEventListener('click', () => {
         // The theme still applies for this page when browser storage is unavailable.
     }
 });
+
+if (sidebarButton && appSidebar) {
+    sidebarButton.hidden = false;
+
+    const closeSidebar = () => {
+        appSidebar.classList.remove('is-open');
+        sidebarButton.setAttribute('aria-expanded', 'false');
+        sidebarButton.setAttribute('aria-label', 'Open navigation menu');
+    };
+
+    sidebarButton.addEventListener('click', () => {
+        const isOpen = appSidebar.classList.toggle('is-open');
+        sidebarButton.setAttribute('aria-expanded', String(isOpen));
+        sidebarButton.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    });
+
+    appSidebar.querySelectorAll('.sidebar-link').forEach((link) => {
+        link.addEventListener('click', closeSidebar);
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!appSidebar.classList.contains('is-open')) return;
+        if (appSidebar.contains(event.target) || sidebarButton.contains(event.target)) return;
+        closeSidebar();
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeSidebar();
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 760) closeSidebar();
+    });
+}
