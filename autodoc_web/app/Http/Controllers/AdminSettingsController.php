@@ -28,9 +28,20 @@ class AdminSettingsController extends Controller
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120', Rule::unique('document_types', 'name')],
+            'verification_rules' => ['required', 'string', 'max:5000'],
         ]);
 
-        DocumentType::create(['name' => trim($validated['name'])]);
+        $verificationRules = $this->parseVerificationRules($validated['verification_rules']);
+        if ($verificationRules === []) {
+            return back()
+                ->withErrors(['verification_rules' => 'Enter at least one verification rule, one rule per line.'])
+                ->withInput();
+        }
+
+        DocumentType::create([
+            'name' => trim($validated['name']),
+            'verification_rules' => $verificationRules,
+        ]);
 
         return redirect()->route('admin.settings')->with('success', 'Document type added.');
     }
@@ -47,9 +58,13 @@ class AdminSettingsController extends Controller
                 'max:120',
                 Rule::unique('document_types', 'name')->ignore($documentType->id),
             ],
+            'verification_rules' => ['nullable', 'string', 'max:5000'],
         ]);
 
-        $documentType->update(['name' => trim($validated['name'])]);
+        $documentType->update([
+            'name' => trim($validated['name']),
+            'verification_rules' => $this->parseVerificationRules($validated['verification_rules'] ?? ''),
+        ]);
 
         return redirect()->route('admin.settings')->with('success', 'Document type renamed.');
     }
@@ -78,5 +93,14 @@ class AdminSettingsController extends Controller
     private function ensureAdmin(): void
     {
         abort_unless(strtolower((string) auth()->user()->account_role) === 'admin', 403);
+    }
+
+    /** @return list<string> */
+    private function parseVerificationRules(string $rules): array
+    {
+        $lines = preg_split('/\\R/u', $rules) ?: [];
+        $lines = array_map(static fn (string $rule): string => trim($rule), $lines);
+
+        return array_values(array_unique(array_filter($lines, static fn (string $rule): bool => $rule !== '')));
     }
 }

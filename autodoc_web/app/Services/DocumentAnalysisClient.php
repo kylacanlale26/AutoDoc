@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\DocumentAnalysis;
+use App\Models\DocumentType;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
@@ -151,10 +152,17 @@ class DocumentAnalysisClient
         $normalizedType = mb_strtolower(trim($documentType));
         $isTranscriptOfRecords = $normalizedType === 'tor'
             || str_contains($normalizedType, 'transcript of records');
+        $isProspectus = str_contains($normalizedType, 'prospectus');
         $isAdvisementSlip = str_contains($normalizedType, 'advisement slip');
         $isStudentProfileForm = str_contains($normalizedType, 'student profile form');
-        $doesNotUseStudentNumber = in_array($normalizedType, ['honorable dismissal', 'certificate of good moral'], true);
+        $doesNotUseStudentNumber = $isProspectus
+            || in_array($normalizedType, ['honorable dismissal', 'certificate of good moral'], true);
         $requiredFields = match (true) {
+            $isProspectus => [
+                'document title',
+                'student full name',
+                'grade entries and blank grade fields',
+            ],
             $isAdvisementSlip => [
                 'document title',
                 'student full name',
@@ -183,6 +191,9 @@ class DocumentAnalysisClient
 
         if ($isTranscriptOfRecords) {
             $verificationRules[] = 'Verify that the transcript has a visible, non-empty student number from the previous school. Check only that the field is filled; do not compare it with the student\'s current Mabalacat City College number.';
+        } elseif ($isProspectus) {
+            $verificationRules[] = 'For this Prospectus, verify the student full name against the student account name using the name-matching rule above. Do not require or compare a student number.';
+            $verificationRules[] = 'Inspect the grade table(s) and identify which grade entries are filled and which are blank or unfiled. Missing or blank grades are advisory only: describe them in verdictSummary as a note for administrator review, but do not fail, flag, or set needs_review solely because some or all grade entries are blank. If the student name matches and there is no other critical issue, return overallStatus verified.';
         } elseif ($isAdvisementSlip || $isStudentProfileForm) {
             if (trim((string) $student->student_number) !== '') {
                 $verificationRules[] = 'Verify that the student number field is filled and matches the student\'s current Mabalacat City College student number '.$student->student_number.'.';
@@ -204,6 +215,13 @@ class DocumentAnalysisClient
         if ($isStudentProfileForm) {
             $verificationRules[] = 'Check every required labeled field and applicable entry on the student profile form. Report each blank or missing required value; do not flag fields clearly marked optional or not applicable.';
             $verificationRules[] = 'Verify that a handwritten or electronic signature is visible in the student signature area; do not infer a signature from a printed name alone.';
+        }
+
+        $documentTypeRecord = DocumentType::query()->where('name', $documentType)->first();
+        foreach ((array) ($documentTypeRecord?->verification_rules ?? []) as $configuredRule) {
+            if (is_string($configuredRule) && trim($configuredRule) !== '') {
+                $verificationRules[] = 'Administrator-configured requirement: '.trim($configuredRule);
+            }
         }
 
         return [

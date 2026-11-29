@@ -14,7 +14,7 @@ class Upload extends StatefulWidget {
 }
 
 class _UploadState extends State<Upload> {
-  static const _fallbackExtensions = ['pdf', 'png', 'jpg', 'jpeg'];
+  static const _fallbackExtensions = ['png', 'jpeg'];
   List<String> _categories = [];
   Set<String> _unavailableCategories = {};
   List<String> _extensions = _fallbackExtensions;

@@ -45,6 +45,7 @@
             <section class="document-types-section">
 
                 <h2>Document Types</h2>
+                <p class="document-types-help">Add OCR verification requirements one per line. Existing built-in checks remain active.</p>
 
                 <div class="document-types-list">
 
@@ -52,9 +53,19 @@
 
                         <div class="document-type-item">
 
+                            @php
+                                $documentTypeRuleText = implode("\n", (array) $documentType->verification_rules);
+                                if ((string) old('document_type_id') === (string) $documentType->id) {
+                                    $documentTypeRuleText = old('verification_rules', $documentTypeRuleText);
+                                }
+                            @endphp
+
                             <span class="document-type-name">
                                 {{ $documentType->name }}
                             </span>
+                            <small class="document-type-rule-count">
+                                {{ count((array) $documentType->verification_rules) }} extra OCR rules
+                            </small>
 
                             <button
                                 type="button"
@@ -82,7 +93,15 @@
                                         required
                                         aria-label="Rename {{ $documentType->name }}"
                                     >
-                                    <button type="submit" class="add-document-button">Save Name</button>
+                                    <label class="verification-rules-label" for="verification-rules-{{ $documentType->id }}">OCR verification requirements <span>One rule per line</span></label>
+                                    <textarea
+                                        id="verification-rules-{{ $documentType->id }}"
+                                        name="verification_rules"
+                                        rows="4"
+                                        maxlength="5000"
+                                        placeholder="Example: Registrar signature must be present."
+                                    >{{ $documentTypeRuleText }}</textarea>
+                                    <button type="submit" class="add-document-button">Save Name &amp; Rules</button>
                                 </form>
 
                                 <form method="POST" action="{{ route('admin.settings.document-types.delete', $documentType) }}" onsubmit="return confirm('Delete this document type? Students will no longer be able to select it.');">
@@ -110,12 +129,21 @@
                     <button type="submit" class="add-document-button">
                         + Add
                     </button>
+                    <label class="verification-rules-label" for="new-document-type-rules">OCR verification requirements <span>Required · one rule per line</span></label>
+                    <textarea
+                        id="new-document-type-rules"
+                        name="verification_rules"
+                        rows="4"
+                        maxlength="5000"
+                        placeholder="Student name must match the account name.&#10;Dean signature must be present."
+                        required
+                    >{{ old('verification_rules') }}</textarea>
                 </form>
 
             </section>
 
             @php
-                $displayFormats = ['PDF', 'PNG', 'JPEG'];
+                $displayFormats = ['PNG', 'JPEG'];
             @endphp
 
             <form method="POST" action="{{ route('admin.settings.upload-rules.update') }}">

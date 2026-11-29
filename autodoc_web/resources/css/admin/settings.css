@@ -55,6 +55,12 @@
     margin-bottom: 20px;
 }
 
+.document-types-help {
+    margin: 0 0 10px;
+    color: #555;
+    font-size: 13px;
+}
+
 .document-types-list {
     display: flex;
     flex-direction: column;
@@ -84,6 +90,13 @@
     color: black;
 }
 
+.document-type-rule-count {
+    margin-left: auto;
+    margin-right: 8px;
+    color: #555;
+    font-size: 12px;
+}
+
 /* Edit Button */
 .edit-document-type {
     display: flex;
@@ -110,7 +123,8 @@
 .document-type-edit-panel {
     display: flex;
     flex: 1 0 100%;
-    align-items: center;
+    flex-wrap: wrap;
+    align-items: flex-start;
     gap: 8px;
     padding: 6px 0;
 }
@@ -120,27 +134,66 @@
 }
 
 .document-type-edit-form {
-    display: flex;
-    flex: 1;
+    display: grid;
+    flex: 1 1 400px;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 8px;
     min-width: 0;
 }
 
-.document-type-edit-form input {
-    flex: 1;
+.document-type-edit-form input,
+.document-type-edit-form textarea,
+.add-document-type input,
+.add-document-type textarea {
     min-width: 0;
-    height: 40px;
     padding: 4px 8px;
     border: 1px solid black;
     border-radius: 5px;
     font: inherit;
+    box-sizing: border-box;
+}
+
+.document-type-edit-form input,
+.document-type-edit-form textarea {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+.document-type-edit-form input,
+.add-document-type input {
+    height: 40px;
+}
+
+.document-type-edit-form textarea,
+.add-document-type textarea {
+    min-height: 90px;
+    resize: vertical;
+    background: white;
+    color: black;
+    font-size: 14px;
+}
+
+.verification-rules-label {
+    grid-column: 1 / -1;
+    color: black;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.verification-rules-label span {
+    display: block;
+    margin-top: 2px;
+    color: #555;
+    font-size: 12px;
+    font-weight: 400;
 }
 
 .document-type-edit-form .add-document-button {
     width: auto;
     height: 40px;
     padding: 0 12px;
+    grid-column: 1;
 }
 
 .delete-document-type {
@@ -171,25 +224,25 @@
 
 /* Add Document Type */
 .add-document-type {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 148px;
     align-items: center;
     gap: 11px;
     margin-top: 10px;
 }
 
 .add-document-type input {
-    flex: 1;
-    min-width: 0;
     height: 50px;
-    padding: 4px 8px;
-    border: 1px solid black;
-    border-radius: 5px;
     outline: none;
     background-color: white;
     color: black;
     font-family: inherit;
     font-size: 15px;
-    box-sizing: border-box;
+}
+
+.add-document-type textarea,
+.add-document-type .verification-rules-label {
+    grid-column: 1 / -1;
 }
 
 .add-document-type input:focus {
@@ -296,4 +349,28 @@
 
 .save-settings-button:hover {
     background-color: #b51f24;
+}
+
+@media (max-width: 560px) {
+    .add-document-type {
+        grid-template-columns: minmax(0, 1fr) 92px;
+        gap: 8px;
+    }
+
+    .add-document-type .add-document-button {
+        width: 92px;
+    }
+
+    .document-type-rule-count {
+        flex-basis: 100%;
+        margin: -4px 0 0;
+    }
+
+    .document-type-edit-form {
+        flex-basis: 100%;
+    }
+
+    .delete-document-type {
+        width: 100%;
+    }
 }
