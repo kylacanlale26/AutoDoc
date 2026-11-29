@@ -18,6 +18,7 @@ RUN apt-get update \
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 WORKDIR /var/www/html
 COPY . .
+COPY docker/php-upload.ini $PHP_INI_DIR/conf.d/99-upload.ini
 COPY --from=frontend /app/public/build ./public/build
 COPY docker/ports.conf /etc/apache2/ports.conf
 COPY docker/apache-vhost.conf /etc/apache2/sites-available/000-default.conf
