@@ -1,0 +1,23 @@
+# Never include local secrets in the Docker image or send them to the build context.
+.env
+.env.*
+!.env.example
+
+# Installed locally; dependencies are installed inside the image.
+/vendor
+/node_modules
+
+# Runtime files and local caches.
+/storage/app/*
+!/storage/app/.gitignore
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/bootstrap/cache/*.php
+
+# Git and editor/OS files.
+.git
+.gitignore
+.DS_Store
+Thumbs.db
