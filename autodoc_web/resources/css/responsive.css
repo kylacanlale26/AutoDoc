@@ -843,3 +843,10 @@ video {
         white-space: nowrap;
     }
 }
+
+@media (min-width: 561px) and (max-width: 1024px) {
+    .student-accounts-container .account-student-name h2 {
+        font-size: 15px;
+        line-height: 1.25;
+    }
+}
