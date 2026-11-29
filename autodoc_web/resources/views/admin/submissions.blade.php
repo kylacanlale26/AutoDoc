@@ -65,7 +65,7 @@
                                 $statusClass = $statusKey === 'needs_correction' ? 'flagged' : $statusKey;
                             @endphp
                             <p class="submission-status {{ $statusClass }}">{{ str_replace('_', ' ', ucfirst($statusKey)) }}</p>
-                            <time class="submission-date" datetime="{{ $submission->created_at->toIso8601String() }}">{{ $submission->created_at->format('M d, Y · g:i A') }}</time>
+                            <time class="submission-date" datetime="{{ $submission->created_at->timezone('Asia/Manila')->toIso8601String() }}">{{ $submission->created_at->timezone('Asia/Manila')->format('M d, Y · g:i A') }}</time>
                         </div>
 
                         <span class="submission-more-button" aria-hidden="true">Review&nbsp;›</span>

@@ -73,7 +73,7 @@
 
                             <div class="document-info">
                                 <h3>{{ $uploads->document_name }}</h3>
-                                <small>Uploaded {{ $uploads->created_at->format('M d, Y') }}</small>
+                                <small>Uploaded {{ $uploads->created_at->timezone('Asia/Manila')->format('M d, Y') }}</small>
                                 <span class="document-status {{ strtolower(str_replace([' ', '_'], '-', $uploads->status)) }}">{{ str_replace('_', ' ', ucfirst($uploads->status)) }}</span>
                             </div>
 

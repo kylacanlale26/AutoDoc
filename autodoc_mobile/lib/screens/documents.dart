@@ -257,7 +257,7 @@ class _MyDocumentsState extends State<MyDocuments> {
   }
 
   String _date(dynamic value) {
-    final d = DateTime.tryParse(value?.toString() ?? '');
+    final d = DateTime.tryParse(value?.toString() ?? '')?.toLocal();
     if (d == null) return '';
     return '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
   }
