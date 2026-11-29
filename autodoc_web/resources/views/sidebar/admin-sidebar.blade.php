@@ -1,4 +1,4 @@
-<aside class="sidebar">
+<aside class="sidebar" id="appSidebar">
 
     <nav class="sidebar-nav">
 

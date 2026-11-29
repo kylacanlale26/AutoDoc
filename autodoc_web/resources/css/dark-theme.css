@@ -26,6 +26,10 @@
     color: #eceff1;
 }
 
+:root[data-theme="dark"] .sidebar-toggle {
+    color: #fff;
+}
+
 :root[data-theme="dark"] #submissionFilterEmpty { color: #eceff1; }
 
 :root[data-theme="dark"] :is(h1, h2, h3, h4, p, label, small, strong, td, th, .sidebar-link, .notification-time, .submission-item h3, .empty-documents, .empty-notifications) {
