@@ -452,8 +452,16 @@ video {
     }
 
     .student-accounts-container .student-account-item {
+        grid-template-columns: minmax(0, 1.1fr) minmax(64px, 0.7fr) minmax(0, 1.5fr);
         gap: 8px;
         padding: 8px;
+    }
+
+    .student-accounts-container .account-student-email {
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .student-accounts-container .student-account-avatar {
