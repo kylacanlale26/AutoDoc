@@ -1,6 +1,13 @@
 import './layouts/master';
 import './bootstrap';
 
+// Import icons through Vite so their versioned URLs are added to the manifest.
+window.autodocIconAssets = import.meta.glob('../images/icons/*.svg', {
+    eager: true,
+    query: '?url',
+    import: 'default',
+});
+
 const loadingScreen = document.getElementById('autodocLoadingScreen');
 const hideLoadingScreen = () => loadingScreen?.classList.add('is-hidden');
 const showLoadingScreen = () => loadingScreen?.classList.remove('is-hidden');

@@ -8,6 +8,7 @@ use App\Models\UploadSetting;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Validation\Rule;
 use Throwable;
 
@@ -233,14 +234,14 @@ class MobileStudentController extends Controller
     private function profilePictureUrl($user): string
     {
         if (! $user->profile_picture_path) {
-            return asset('icons/profile_placeholder.svg');
+            return Vite::asset('resources/images/icons/profile_placeholder.svg');
         }
 
         try {
             return Storage::disk('s3')->temporaryUrl($user->profile_picture_path, now()->addMinutes(30));
         } catch (Throwable $exception) {
             report($exception);
-            return asset('icons/profile_placeholder.svg');
+            return Vite::asset('resources/images/icons/profile_placeholder.svg');
         }
     }
 

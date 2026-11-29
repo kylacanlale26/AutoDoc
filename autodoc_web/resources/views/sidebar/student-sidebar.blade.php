@@ -6,7 +6,7 @@
     $studentSidebarName = trim($studentFirstName . ' ' . strtoupper($studentLastName)) ?: 'Student';
     $studentProfilePicture = auth()->user()->profile_picture_path
         ? \Illuminate\Support\Facades\Storage::disk('s3')->temporaryUrl(auth()->user()->profile_picture_path, now()->addMinutes(30))
-        : asset('icons/profile.svg');
+        : Vite::asset('resources/images/icons/profile.svg');
 @endphp
 
 <aside class="sidebar">

@@ -77,7 +77,7 @@
 
             <label for="profile_picture">Profile picture <span>(JPG or PNG, up to 5 MB)</span></label>
             <div class="student-onboarding-photo-picker">
-                <img id="profilePicturePreview" src="{{ asset('icons/profile_placeholder.svg') }}" alt="Profile picture preview">
+                <img id="profilePicturePreview" src="{{ Vite::asset('resources/images/icons/profile_placeholder.svg') }}" alt="Profile picture preview">
                 <input id="profile_picture" name="profile_picture" type="file" accept="image/png,image/jpeg" required>
             </div>
 

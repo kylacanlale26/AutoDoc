@@ -55,7 +55,7 @@
                           </div>
 
                           @if ($notification->read_at === null)
-                              <img src="{{ asset('icons/unread.svg') }}" alt="Unread" class="unread-indicator">
+                              <img src="{{ Vite::asset('resources/images/icons/unread.svg') }}" alt="Unread" class="unread-indicator">
                           @endif
                         </a>
 

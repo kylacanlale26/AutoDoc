@@ -65,7 +65,7 @@
                                 aria-controls="edit-document-type-{{ $documentType->id }}"
                             >
 
-                                <img src="{{ asset('icons/edit-light.svg') }}" alt="">
+                                <img src="{{ Vite::asset('resources/images/icons/edit-light.svg') }}" alt="">
 
                             </button>
 

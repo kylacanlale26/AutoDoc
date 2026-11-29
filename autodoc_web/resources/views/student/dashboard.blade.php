@@ -25,25 +25,25 @@
             <section class="document-summary">
 
                 <div class="summary-card">
-                    <img src="{{ asset('icons/document-light.svg') }}" alt="Documents">
+                    <img src="{{ Vite::asset('resources/images/icons/document-light.svg') }}" alt="Documents">
                     <h2>{{ $documentCounts['total'] ?? 0 }}</h2>
                     <span>Total Documents</span>
                 </div>
 
                 <div class="summary-card">
-                    <img src="{{ asset('icons/verified-light.svg') }}" alt="Verified">
+                    <img src="{{ Vite::asset('resources/images/icons/verified-light.svg') }}" alt="Verified">
                     <h2>{{ $documentCounts['verified'] ?? 0 }}</h2>
                     <span>Verified</span>
                 </div>
 
                 <div class="summary-card">
-                    <img src="{{ asset('icons/pending-light.svg') }}" alt="Pending">
+                    <img src="{{ Vite::asset('resources/images/icons/pending-light.svg') }}" alt="Pending">
                     <h2>{{ $documentCounts['pending'] ?? 0 }}</h2>
                     <span>Pending</span>
                 </div>
 
                 <div class="summary-card">
-                    <img src="{{ asset('icons/correction-light.svg') }}" alt="Needs Correction">
+                    <img src="{{ Vite::asset('resources/images/icons/correction-light.svg') }}" alt="Needs Correction">
                     <h2>{{ $documentCounts['needs_correction'] ?? 0 }}</h2>
                     <span>Needs Correction</span>
                 </div>
@@ -55,11 +55,11 @@
                 <a href="{{ route('student.upload') }}" class="upload-button">
 
                     <div class="upload-button-content">
-                        <img src="{{ asset('icons/upload.svg') }}" alt="">
+                        <img src="{{ Vite::asset('resources/images/icons/upload.svg') }}" alt="">
                         <span>Upload a Document</span>
                     </div>
 
-                    <img src="{{ asset('icons/upload-arrow.svg') }}" alt="" class="upload-arrow">
+                    <img src="{{ Vite::asset('resources/images/icons/upload-arrow.svg') }}" alt="" class="upload-arrow">
                 
                 </a>
 
