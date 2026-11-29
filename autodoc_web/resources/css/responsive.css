@@ -90,60 +90,83 @@ video {
     }
 
     .sidebar {
-        position: relative;
-        z-index: 5;
-        width: 100%;
-        height: auto;
+        position: fixed;
+        z-index: 950;
+        top: 56px;
+        bottom: 0;
+        left: 0;
+        width: min(270px, 84vw);
+        height: calc(100vh - 56px);
         min-height: 0;
         flex: 0 0 auto;
-        display: block;
-        padding: 6px 8px;
-        border-right: 0;
-        border-bottom: 2px solid #951f1c;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-right: 3px solid #951f1c;
+        border-bottom: 0;
+        overflow-y: auto;
+        transform: translateX(-105%);
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform 180ms ease, visibility 180ms ease;
     }
 
     .sidebar:not(.is-open) {
-        display: none;
+        transform: translateX(-105%);
+        visibility: hidden;
+        pointer-events: none;
     }
 
     .sidebar.is-open {
-        display: block;
+        display: flex;
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .sidebar-backdrop {
+        position: fixed;
+        z-index: 940;
+        inset: 56px 0 0;
+        width: 100%;
+        height: calc(100vh - 56px);
+        padding: 0;
+        border: 0;
+        background: rgba(0, 0, 0, 0.38);
+        cursor: pointer;
+    }
+
+    .sidebar-backdrop[hidden] {
+        display: none;
     }
 
     .sidebar-nav {
         display: flex;
-        flex-direction: row;
-        gap: 4px;
+        flex-direction: column;
+        gap: 10px;
         width: 100%;
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .sidebar-nav::-webkit-scrollbar {
-        display: none;
+        overflow: visible;
     }
 
     .sidebar-link {
-        flex: 0 0 auto;
-        min-height: 42px;
-        margin: 0;
-        padding: 9px 12px;
-        border-left: 0;
-        border-bottom: 3px solid transparent;
-        white-space: nowrap;
-        font-size: 14px;
+        flex: initial;
+        min-height: 0;
+        margin: 0 8px;
+        padding: 12px 12px 12px 8px;
+        border-left: 4px solid transparent;
+        border-bottom: 0;
+        white-space: normal;
+        font-size: 15px;
     }
 
     .sidebar-link:hover,
     .sidebar-link.active {
-        border-left-color: transparent;
-        border-bottom-color: #951f1c;
+        border-left-color: #951f1c;
     }
 
     .sidebar-user {
-        display: none;
+        display: flex;
     }
 
     .student-main-content,
@@ -366,7 +389,7 @@ video {
     }
 
     .sidebar {
-        padding-inline: 5px;
+        width: min(260px, 84vw);
     }
 
     .sidebar-link {
